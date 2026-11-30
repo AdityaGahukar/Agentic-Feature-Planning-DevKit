@@ -1,0 +1,46 @@
+name: Auto-Sync Release Branch
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'core/**'
+      - 'adapters/**'
+      - 'docs/**'
+      - 'install.sh'
+      - 'README.md'
+      - '.gitattributes'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    name: Sync Runtime Assets to Release Branch
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout full repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git Identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync and prune on release branch
+        run: |
+          git checkout release
+          git merge origin/main --no-edit || true
+          rm -rf design specs tests
+          git add -A
+          if git diff-index --quiet HEAD --; then
+            echo "No changes to sync to release."
+          else
+            git commit -m "chore(release): auto-sync runtime assets from main [skip ci]"
+            git push origin release
+          fi
