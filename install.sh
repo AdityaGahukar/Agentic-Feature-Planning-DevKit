@@ -42,7 +42,7 @@ if [ -n "$SCRIPT_DIR" ] && [ -d "$SCRIPT_DIR/core" ]; then
 else
     echo "🌐 Downloading latest release from GitHub..."
     TMP_DIR=$(mktemp -d)
-    git clone --depth 1 https://github.com/AdityaGahukar/Agentic-Feature-Planning-DevKit.git "$TMP_DIR/devkit" 2>/dev/null
+    git clone --depth 1 -b release https://github.com/AdityaGahukar/Agentic-Feature-Planning-DevKit.git "$TMP_DIR/devkit" 2>/dev/null
     cp -r "$TMP_DIR/devkit/adapters/antigravity/"* "$TARGET_DIR/"
     cp -r "$TMP_DIR/devkit/core" "$TARGET_DIR/"
     if [ "$INSTALL_COPILOT" = true ] || [ -d ".github" ]; then
