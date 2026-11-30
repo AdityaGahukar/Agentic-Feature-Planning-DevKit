@@ -51,27 +51,27 @@ Developers can obtain and install the DevKit into any project using one of the m
 
 You do **not** need a separate repository containing just `core/` and `adapters/`. Because the DevKit is lightweight (~680 KB total), you can install it using any of these methods:
 
-### Method 1: Git Submodule (Best for Teams)
-Keep the DevKit pinned inside your application repository so all team members have access:
+### Method 1: Git Submodule via `release` Branch (Best for Teams)
+Keep the DevKit pinned inside your application repository without pulling development assets (`tests/`, `design/`, `specs/`):
 
 ```bash
 # In your target application repository:
-git submodule add https://github.com/AdityaGahukar/Agentic-Feature-Planning-DevKit.git .agents/skills/feature-planner
+git submodule add -b release https://github.com/AdityaGahukar/Agentic-Feature-Planning-DevKit.git .agents/skills/feature-planner
 ```
 
-### Method 2: One-Line Installer Script
+### Method 2: One-Line Installer Script (Universal for Any AI Assistant)
 Run the automated installer in your target project root:
 ```bash
-# For Antigravity (Default):
+# Universal for Google Antigravity, Cursor, Claude Code, Windsurf, Cline:
 curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash
 
-# For GitHub Copilot:
+# For GitHub Copilot (also configures .github/agents/):
 curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash -s -- --copilot
 
 # OR from a local clone on your machine:
 /path/to/Agentic-Feature-Planning-DevKit/install.sh --copilot
 ```
-This automatically places the skill files and portable core into `.agents/skills/feature-planner/`, and copies `adapters/copilot/*.agent.md` into `.github/agents/`.
+This automatically places the skill files and portable core into `.agents/skills/feature-planner/` (enabling Antigravity and any instruction-injected LLM), and copies `adapters/copilot/*.agent.md` into `.github/agents/` for GitHub Copilot.
 
 ### Method 3: Global Installation (Available across all local projects)
 To make the skill automatically available in every project on your machine:

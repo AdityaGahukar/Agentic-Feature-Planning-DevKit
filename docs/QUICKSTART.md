@@ -29,16 +29,17 @@ The **Feature Planning DevKit** solves this by adding an autonomous **planning s
 
 You have two clean options to add the DevKit to your project:
 
-### Option A: One-Line Installer Script (Recommended — Fastest & Zero Bloat)
-Install only the runtime files directly into your project in seconds:
+### Option A: One-Line Installer Script (Universal for All AI Assistants)
+Install only the lightweight runtime files (~170 KB) directly into your project in seconds:
 
 ```bash
-# In your target application repository root:
+# Universal for Google Antigravity, Cursor, Claude Code, Windsurf, Cline:
 curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash
 
-# For GitHub Copilot (also sets up .github/agents/):
+# For GitHub Copilot (also automatically sets up .github/agents/):
 curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash -s -- --copilot
 ```
+*Because this installs the portable `core/` engine into `.agents/skills/feature-planner/core/`, it works out of the box with any AI assistant!*
 
 ### Option B: Git Submodule via `release` Branch (Recommended for Teams)
 Keep the DevKit pinned inside your project repository without pulling development assets (`tests/`, `design/`, `specs/`):

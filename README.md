@@ -61,15 +61,16 @@ Agentic-Feature-Planning-DevKit/
 
 You can install the DevKit into any project in seconds:
 
-#### Option A: One-Line Installer Script (Fastest & Zero Bloat)
-Run the automated installer in your target repository root to install only the runtime files:
+#### Option A: One-Line Installer Script (Universal for All AI Assistants)
+Run the automated installer in your target repository root to install only the clean runtime files (~170 KB):
 ```bash
-# For Google Antigravity:
+# Universal for Google Antigravity, Cursor, Claude Code, Windsurf, Cline:
 curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash
 
-# For GitHub Copilot (also installs .github/agents/):
+# For GitHub Copilot (also automatically configures .github/agents/):
 curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash -s -- --copilot
 ```
+*(The installer places the portable `core/` engine into `.agents/skills/feature-planner/core/`. Any AI tool can immediately use it via instruction injection, while Antigravity and Copilot get native agent discovery).*
 
 #### Option B: Git Submodule via `release` Branch (Recommended for Teams)
 Track DevKit updates via Git without pulling development assets (`tests/`, `design/`, `specs/`):
