@@ -73,6 +73,22 @@ cp -r /path/to/Agentic-Feature-Planning-DevKit/core .agents/skills/feature-plann
    ```
    Antigravity will automatically detect the `.agents/skills/feature-planner` skill, inspect your codebase (read-only), and generate the complete plan.
 
+### In GitHub Copilot (Native Custom Agent Experience)
+
+1. Open your target project in VS Code with the Copilot extension.
+2. In Copilot Chat, invoke the agent:
+   ```text
+   @feature-planner Plan feature: Add rate limiting to the login endpoint to prevent brute-force attacks.
+   ```
+3. For large repositories / monorepos, use subsystem scoping and base map caching:
+   ```text
+   # Initialize framework base map once:
+   @feature-planner Build base framework map --init-base-map --scope packages/core-framework
+
+   # Plan feature reusing the framework baseline:
+   @feature-planner Plan feature: Add user profile avatars --scope apps/web --use-cached-recon
+   ```
+
 ### In Other Tools (Claude Code / Cursor / Windsurf)
 
 The core planning instructions in `core/orchestrator.md` are completely tool-agnostic. To run the DevKit in Claude Code or Cursor:

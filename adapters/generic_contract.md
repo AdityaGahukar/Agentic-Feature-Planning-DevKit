@@ -33,6 +33,12 @@ Any conforming harness adapter must fulfill the following four capabilities:
 - The harness must **not** require an external compiled binary, database, or background service.
 - Standard LLM tool-calling capabilities (`read_file`, `write_file`, and optionally a command runner for directory listings or `git status`) are completely sufficient.
 
+### Primitive 5 (Optional / Scaling): Large Codebase & Subagent Context Offloading
+For large repositories, monorepos, and multi-tier systems:
+- **Subsystem Scoping:** The adapter may accept a `--scope <directory>` parameter to constrain Stage 2 reconnaissance to specific subsystems or packages.
+- **Subagent Offloading:** The harness may delegate Stage 2 reconnaissance to an isolated subagent (e.g., Copilot `codebase-recon`, Antigravity `research`, or background worker) so that large file inspections do not exhaust the master planner's context window.
+- **Persistent Framework Base Map:** The adapter should support writing and loading `<repo-root>/.devkit/base-repo-map.md`. When present, Stage 2 skips re-crawling the filesystem and reuses the pre-analyzed framework abstractions.
+
 ---
 
 ## 3. Reference Implementation: Headless / Scripted Adapter (TypeScript / Python)
@@ -47,8 +53,10 @@ interface DevKitInputs {
   repoRoot: string;
   featureStatement: string;
   stackHint?: string;
+  scope?: string; // Subsystem scoping for monorepos
   depth?: "auto" | "shallow" | "deep";
   featureIdOverride?: string;
+  baseMapMode?: "use-cached" | "init" | "standard";
 }
 
 class GenericDevKitAdapter {

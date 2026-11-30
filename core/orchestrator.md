@@ -27,8 +27,10 @@ Inputs:
   - repo_root: Absolute or relative path to the target repository
   - feature_statement: Verbatim feature or problem request
   - stack_hint: Optional advisory tech stack hint (default: null)
+  - scope: Optional subsystem or directory constraint for large repos/monorepos (default: null)
   - depth: Planning depth ("auto" | "shallow" | "deep", default: "auto")
   - feature_id_override: Optional slug override (default: null)
+  - base_map_mode: Optional ("use-cached" | "init" | "standard", default: "standard")
 
 Outputs:
   - Complete Blueprint suite in repo_root/.devkit/plans/<feature-slug>/
@@ -80,11 +82,17 @@ Outputs:
 
 ---
 
-#### Step 2: Execute Stage 2 (Repository Reconnaissance)
+#### Step 2: Execute Stage 2 (Repository Reconnaissance & Framework Deep-Scan)
 - Read `intake.md`.
 - Mark Stage 2 as `IN_PROGRESS` in `stage-log.md`.
-- Read and follow instructions in `core/stages/stage2_recon.md`.
-- Scan directory trees, parse package manifests, detect archetype using `core/rubrics/repo_classification_matrix.md`.
+- **Base Map & Caching Check:**
+  - If `base_map_mode == "use-cached"` or `<repo_root>/.devkit/base-repo-map.md` exists and is fresh:
+    - Load `.devkit/base-repo-map.md` into `.devkit/run-state/repo-map.md` (bounded to `scope` if specified).
+  - Else:
+    - Read and follow instructions in `core/stages/stage2_recon.md`.
+    - *(For Large Repositories)*: May delegate to a specialized recon subagent (e.g. `codebase-recon` or `research`) to protect context memory.
+    - Execute Passes 1–5: Directory scan, package manifests, framework base classes/abstractions, and archetype classification.
+    - If `base_map_mode == "init"`: write `<repo_root>/.devkit/base-repo-map.md` (persistent baseline).
 - Write `.devkit/run-state/repo-map.md` and `.devkit/run-state/repo-type.md`.
 - Mark Stage 2 as `COMPLETED` in `stage-log.md`.
 

@@ -52,6 +52,7 @@ The Antigravity agent executes the core instructions using its native tools:
 | `WRITE_FILE(path, content)` | `write_file` tool | **MUST assert path starts with `.devkit/`** |
 | `LIST_DIR(path)` | `run_command` (`ls` or `find`) | Read-only exploration |
 | `CHECK_GIT_STATUS()` | `run_command` (`git status --porcelain`) | Read-only verification |
+| `DELEGATE_RECON(subagent)` | `invoke_subagent` (`research` or `codebase-recon`) | Isolated Stage 2 file scan for large repos |
 
 ---
 

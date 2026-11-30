@@ -24,12 +24,14 @@ agentic-feature-planning-devkit/
 ├── core/                  <-- 100% PORTABLE: Markdown instructions, schemas, rubrics.
 │                              Zero proprietary dependencies. Runs on ANY LLM harness.
 └── adapters/
-    ├── antigravity/       <-- NATIVE MVP ADAPTER: Native skill discovery (.agents/skills/)
+    ├── antigravity/       <-- GOOGLE ANTIGRAVITY: Native skill discovery (.agents/skills/)
+    ├── copilot/           <-- GITHUB COPILOT: Custom agent & Stage 2 recon subagent
     └── generic_contract.md<-- Standard interface for future Claude/Cursor native plugins
 ```
 
-- **Google Antigravity (Current MVP):** Fully supported with native skill auto-discovery (`SKILL.md`). You can simply talk to the agent in chat and it activates automatically.
-- **Other Runtimes (Claude Code, Cursor, Copilot, Cline):** Fully compatible today! Because `core/orchestrator.md` is pure Markdown, any tool can execute it via instruction injection. Native extension packages for these runtimes are planned for post-MVP.
+- **Google Antigravity:** Fully supported with native skill auto-discovery (`SKILL.md`). You can simply talk to the agent in chat and it activates automatically.
+- **GitHub Copilot:** Fully supported with native custom agents (`.github/agents/feature-planner.agent.md` and `codebase-recon.agent.md`). See the [GitHub Copilot Quickstart](COPILOT_QUICKSTART.md).
+- **Other Runtimes (Claude Code, Cursor, Cline):** Fully compatible! Because `core/orchestrator.md` is pure Markdown, any tool can execute it via instruction injection.
 
 ---
 
@@ -60,13 +62,16 @@ git submodule add https://github.com/AdityaGahukar/Agentic-Feature-Planning-DevK
 ### Method 2: One-Line Installer Script
 Run the automated installer in your target project root:
 ```bash
-# From GitHub:
+# For Antigravity (Default):
 curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash
 
+# For GitHub Copilot:
+curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash -s -- --copilot
+
 # OR from a local clone on your machine:
-/path/to/Agentic-Feature-Planning-DevKit/install.sh
+/path/to/Agentic-Feature-Planning-DevKit/install.sh --copilot
 ```
-This automatically places the skill files and portable core into `.agents/skills/feature-planner/`.
+This automatically places the skill files and portable core into `.agents/skills/feature-planner/`, and copies `adapters/copilot/*.agent.md` into `.github/agents/`.
 
 ### Method 3: Global Installation (Available across all local projects)
 To make the skill automatically available in every project on your machine:
@@ -92,6 +97,26 @@ cp -r /path/to/agentic-feature-planning-devkit/core ~/.gemini/config/skills/feat
    Plan feature: Add retry handling with exponential backoff to the Stripe payment client.
    ```
 3. Antigravity detects the skill, scans your repository (read-only), and generates the complete Blueprint under `.devkit/plans/`.
+
+### In GitHub Copilot (Native Custom Agent Experience)
+
+1. Open your target repository in VS Code (with GitHub Copilot enabled).
+2. Ensure `.github/agents/feature-planner.agent.md` and `codebase-recon.agent.md` are present.
+3. Open Copilot Chat and request feature planning:
+   ```text
+   @feature-planner Plan feature: Add retry handling with exponential backoff to the Stripe payment client.
+   ```
+4. For large repositories or monorepos:
+   ```text
+   # Target a specific subsystem:
+   @feature-planner Plan feature: Add webhook retry queue --scope services/billing
+
+   # Pre-scan framework base classes once:
+   @feature-planner Build base framework map --init-base-map --scope packages/core-framework
+
+   # Plan features reusing the framework base:
+   @feature-planner Plan feature: Add refund workflow --scope services/billing --use-cached-recon
+   ```
 
 ### In Claude Code, Cursor, or Windsurf (Instruction Injection)
 

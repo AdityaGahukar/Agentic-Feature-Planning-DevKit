@@ -3,10 +3,10 @@
 > **Autonomous, repository-aware feature planning for AI coding agents.**  
 > Go from a feature idea to a validated, executable implementation **Blueprint** before writing a single line of code.
 
-[![Test Suite](https://img.shields.io/badge/tests-29%2F29%20passing-brightgreen.svg)]()
+[![Test Suite](https://img.shields.io/badge/tests-32%2F32%20passing-brightgreen.svg)]()
 [![Architecture](https://img.shields.io/badge/core-100%25%20portable%20markdown-blue.svg)]()
 [![Safety](https://img.shields.io/badge/safety-zero%20app%20mutation-success.svg)]()
-[![Runtime](https://img.shields.io/badge/primary%20runtime-Google%20Antigravity-orange.svg)]()
+[![Runtime](https://img.shields.io/badge/runtimes-Antigravity%20%7C%20GitHub%20Copilot-orange.svg)]()
 [![Compatibility](https://img.shields.io/badge/compatible-Claude%20Code%20%7C%20Cursor%20%7C%20Windsurf-purple.svg)]()
 
 ---
@@ -44,12 +44,14 @@ Agentic-Feature-Planning-DevKit/
 ├── core/                  <-- 100% PORTABLE CORE (Markdown orchestrator, stages, schemas, rubrics)
 │                              Runs on ANY LLM agentic tool via instruction injection.
 └── adapters/
-    ├── antigravity/       <-- NATIVE MVP RUNTIME (Plug-and-play skill with auto-discovery)
+    ├── antigravity/       <-- GOOGLE ANTIGRAVITY RUNTIME (Native skill with auto-discovery)
+    ├── copilot/           <-- GITHUB COPILOT RUNTIME (Custom agents & Stage 2 recon subagent)
     └── generic_contract.md<-- Standard interface for future harness native plugins
 ```
 
-- **Google Antigravity (Native MVP):** Fully supported with native skill discovery via `.agents/skills/feature-planner/SKILL.md`. Simply talk to your agent in natural language.
-- **Claude Code, Cursor, Windsurf, Copilot:** Fully compatible today! Point your assistant to `core/orchestrator.md` to run the identical planning workflow.
+- **Google Antigravity:** Fully supported with native skill discovery via `.agents/skills/feature-planner/SKILL.md`. Simply talk to your agent in natural language.
+- **GitHub Copilot:** Fully supported with native custom agent `@feature-planner` and Stage 2 `codebase-recon` subagent for large repos. See the [GitHub Copilot Quickstart](docs/COPILOT_QUICKSTART.md).
+- **Claude Code, Cursor, Windsurf:** Fully compatible! Point your assistant to `core/orchestrator.md` to run the identical planning workflow.
 
 ---
 
@@ -96,6 +98,13 @@ Ask the agent in natural chat:
 Plan feature: Add rate limiting to the authentication endpoint to prevent brute-force attacks.
 ```
 *Antigravity automatically detects the skill, scans your repository structure, runs the 8-stage pipeline, and presents the completed plan.*
+
+#### In GitHub Copilot (Native Custom Agent)
+Open your project in VS Code and invoke `@feature-planner` in Copilot Chat:
+```text
+@feature-planner Plan feature: Add rate limiting to the authentication endpoint to prevent brute-force attacks.
+```
+*For large repos/monorepos, pre-scan your framework once with `--init-base-map --scope packages/framework` and reuse it across features with `--use-cached-recon`.*
 
 #### In Claude Code, Cursor, or Windsurf (Instruction Injection)
 Open your project in your tool of choice and prompt the agent:

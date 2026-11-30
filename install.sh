@@ -1,17 +1,27 @@
 #!/usr/bin/env bash
 #
 # Feature Planning DevKit — Quick Installer Script
-# Installs the feature-planner skill and portable core into your active project.
+# Installs the feature-planner skill, Copilot agents, and portable core into your active project.
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash
-#   OR from a local clone:
-#   ./install.sh
+#   OR with Copilot agent setup:
+#   ./install.sh --copilot
 #
 
 set -e
 
 TARGET_DIR=".agents/skills/feature-planner"
+INSTALL_COPILOT=false
+
+for arg in "$@"; do
+    case $arg in
+        --copilot)
+            INSTALL_COPILOT=true
+            shift
+            ;;
+    esac
+done
 
 echo "📦 Installing Agentic Feature Planning DevKit..."
 
@@ -20,22 +30,35 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || echo "")
 
 mkdir -p "$TARGET_DIR"
 
-if [ -n "$SCRIPT_DIR" ] && [ -d "$SCRIPT_DIR/core" ] && [ -d "$SCRIPT_DIR/adapters/antigravity" ]; then
+if [ -n "$SCRIPT_DIR" ] && [ -d "$SCRIPT_DIR/core" ]; then
     echo "📂 Copying from local DevKit workspace: $SCRIPT_DIR"
     cp -r "$SCRIPT_DIR/adapters/antigravity/"* "$TARGET_DIR/"
     cp -r "$SCRIPT_DIR/core" "$TARGET_DIR/"
+    if [ "$INSTALL_COPILOT" = true ] || [ -d ".github" ]; then
+        echo "🤖 Setting up GitHub Copilot custom agents (.github/agents/)..."
+        mkdir -p .github/agents
+        cp "$SCRIPT_DIR/adapters/copilot/"*.agent.md .github/agents/
+    fi
 else
     echo "🌐 Downloading latest release from GitHub..."
     TMP_DIR=$(mktemp -d)
     git clone --depth 1 https://github.com/AdityaGahukar/Agentic-Feature-Planning-DevKit.git "$TMP_DIR/devkit" 2>/dev/null
     cp -r "$TMP_DIR/devkit/adapters/antigravity/"* "$TARGET_DIR/"
     cp -r "$TMP_DIR/devkit/core" "$TARGET_DIR/"
+    if [ "$INSTALL_COPILOT" = true ] || [ -d ".github" ]; then
+        echo "🤖 Setting up GitHub Copilot custom agents (.github/agents/)..."
+        mkdir -p .github/agents
+        cp "$TMP_DIR/devkit/adapters/copilot/"*.agent.md .github/agents/
+    fi
     rm -rf "$TMP_DIR"
 fi
 
 echo "✅ DevKit successfully installed to $TARGET_DIR"
+if [ "$INSTALL_COPILOT" = true ] || [ -d ".github/agents" ]; then
+    echo "✅ GitHub Copilot custom agents installed to .github/agents/"
+fi
 echo ""
 echo "🚀 Next steps:"
-echo "  1. Open your project in Antigravity (or run 'agy')"
-echo "  2. Type: Plan feature: <your feature statement>"
-echo "  3. Find generated plans in .devkit/plans/<feature-slug>/"
+echo "  • In Antigravity: Type 'Plan feature: <statement>'"
+echo "  • In GitHub Copilot: Type '@feature-planner Plan feature: <statement>'"
+echo "  • Find generated plans in .devkit/plans/<feature-slug>/"

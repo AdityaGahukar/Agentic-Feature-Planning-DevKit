@@ -26,6 +26,9 @@ class TestAntigravityAdapter(unittest.TestCase):
         self.assertIn("- read_file", content)
         self.assertIn("- write_file", content)
         self.assertIn("- run_command", content)
+        self.assertIn("- invoke_subagent", content)
+        self.assertIn("scope", content)
+        self.assertIn("base_map", content)
 
     def test_handler_presentation_format(self):
         self.assertTrue(os.path.exists(self.handler_path), "handler.md must exist")
@@ -37,6 +40,18 @@ class TestAntigravityAdapter(unittest.TestCase):
         self.assertIn("feature-spec.md", content)
         self.assertIn("task-breakdown.md", content)
         self.assertIn("run-summary.md", content)
+        self.assertIn("DELEGATE_RECON", content)
+
+    def test_generic_contract_primitives(self):
+        contract_path = os.path.join(self.root_dir, "adapters", "generic_contract.md")
+        self.assertTrue(os.path.exists(contract_path), "generic_contract.md must exist")
+        with open(contract_path, "r") as f:
+            contract_content = f.read()
+
+        self.assertIn("Primitive 5 (Optional / Scaling): Large Codebase & Subagent Context Offloading", contract_content)
+        self.assertIn("base-repo-map.md", contract_content)
+        self.assertIn("scope?: string", contract_content)
+        self.assertIn("baseMapMode?:", contract_content)
 
     def test_parameter_extraction_simulation(self):
         # Test simulated prompt parser matching handler.md rules

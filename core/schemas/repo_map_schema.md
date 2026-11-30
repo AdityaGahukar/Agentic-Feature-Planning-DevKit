@@ -46,9 +46,15 @@ A structured inventory of existing folders and files up to depth 3, with ignored
 - Test directory locations (`tests/`, `__tests__/`, `src/**/*.test.ts`).
 - Standard test runner execution commands.
 
-### 6. Code Quality & CI/CD
+### 6. Framework Architecture & Base Abstractions
+- **Framework & Runtime Identity:** Core framework name and version (e.g., NestJS, Django, Spring Boot, FastAPI, internal enterprise framework).
+- **Architectural Paradigm:** Design pattern observed (e.g., Hexagonal/Clean Architecture, MVC, CQRS, Modular Monolith).
+- **Base Classes & Abstractions:** Discovered base classes, abstract classes, repository interfaces, and shared service wrappers (e.g., `BaseController`, `AbstractEntity`, `BaseRepository`, `ApiClientBase`).
+- **Convention & Scaffolding Patterns:** Prescribed patterns for dependency injection, route registration, middleware chaining, and error/exception handling.
+
+### 7. Code Quality & CI/CD
 - Linter and formatter configurations (`.eslintrc`, `prettierrc`, `ruff.toml`).
 - CI/CD workflow files (`.github/workflows/`, `.gitlab-ci.yml`).
 
-### 7. Reconnaissance Limitations & Skipped Paths
+### 8. Reconnaissance Limitations & Skipped Paths
 - Explicitly documented list of any binary, encrypted, or large generated directories omitted from scanning.

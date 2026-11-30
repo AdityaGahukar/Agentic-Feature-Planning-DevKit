@@ -6,6 +6,7 @@ tools:
   - read_file
   - write_file
   - run_command
+  - invoke_subagent
 ---
 
 # Feature Planner Skill (Antigravity Adapter)
@@ -23,8 +24,10 @@ When triggered by developer chat or command, extract the following canonical par
 - `feature_statement`: The verbatim feature request or problem statement.
 - `repo_root`: The active workspace directory (or explicit path if specified by developer).
 - `stack_hint`: Optional technology stack hint provided by the developer (or `null`).
+- `scope`: Optional targeted directory or subsystem constraint for large repos / monorepos (or `null`).
 - `depth`: Planning depth (`auto` default, or `shallow` / `deep` if specified).
 - `feature_id_override`: Custom slug override if specified (or `null`).
+- `base_map`: `--use-cached-recon` (reuse `.devkit/base-repo-map.md`) or `--init-base-map` (generate persistent baseline).
 
 ---
 
@@ -37,6 +40,8 @@ The executing agent must strictly follow the portable core orchestrator:
    - Advance through all stages autonomously without asking the user for confirmation between stages.
    - Strictly sandbox all file write operations to `<repo_root>/.devkit/`.
    - **Never create, modify, or delete application source code or existing tests during planning.**
+   - **Large Repo Subagent Delegation (Stage 2):** For large repositories (> 50 files or monorepos), the executing agent should delegate Stage 2 reconnaissance to the built-in `research` subagent (or define a `codebase-recon` subagent with `define_subagent`). This offloads deep file and framework scanning and writes `.devkit/run-state/repo-map.md`, keeping the master agent's context clean.
+   - **Framework Deep-Scan & Base Map:** If `--init-base-map` is requested, run full framework pattern scanning (Passes 1–5) and persist to `<repo_root>/.devkit/base-repo-map.md`. If `--use-cached-recon` is requested, reuse `.devkit/base-repo-map.md`.
 3. **Interactive Clarification Relay (Stage 1 Only):**
    - If Stage 1 detects a Tier 4 Critical Ambiguity, format the batched question list per [`core/rubrics/evidence_rubric.md`](../../core/rubrics/evidence_rubric.md), present it in chat, and wait for user response.
    - Upon receiving user answers, record them in `.devkit/run-state/intake.md` and resume Stage 2 automatically.

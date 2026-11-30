@@ -51,7 +51,33 @@ To ensure factual accuracy while conserving LLM context, execute reconnaissance 
 2. Locate test directories and runner configurations:
    - Framework: Jest, Vitest, Pytest, Go test, JUnit, RSpec
    - Test files: `tests/`, `__tests__/`, `*.test.ts`, `*_test.go`, `test_*.py`
-3. **Scan Budget Limit:** Limit deep content inspection to a maximum of **50 files**. Record all other files as path inventory only.
+
+#### Pass 5: Framework Pattern & Base Abstraction Deep-Scan
+Before generating implementation architecture, deeply scan the foundational framework and internal scaffolding patterns:
+1. **Locate Base Classes & Scaffolding:**
+   - Scan for core abstractions, shared base models, base controllers, generic repositories, or service wrappers (e.g., `BaseController`, `AbstractRepository`, `BaseService`, `CustomClient`).
+2. **Catalog Framework Architectural Conventions:**
+   - Detect architectural pattern: Clean Architecture/DDD, Hexagonal, MVC, Event-Driven, Microservices.
+   - Prescribed dependency injection, middleware/interceptor pipelines, error handling wrappers, and serialization rules.
+3. **Capture Reusable Internal Utilities:**
+   - Identify shared modules/libraries in the repo (e.g. `shared/`, `common/`, `packages/core/`) so future implementation plans reuse existing code rather than reinventing generic implementations.
+4. **Scan Budget Limit:** Limit deep content inspection across all passes to a maximum of **50 files**. Record all other files as path inventory only.
+
+---
+
+### Step 2.1b: Persistent Base Repo Map & Cache Protocol
+To avoid redundant scans across multiple feature planning runs in large codebases:
+1. **Targeting Framework Paths (`--scope <path>` or `--framework-path <path>`):**
+   - When building the base map (`--init-base-map`), the developer can specify the directory where framework scaffolding lives (e.g. `--scope packages/core` or `libs/shared-framework`).
+   - The reconnaissance routine focuses Passes 1 through 5 on that folder, isolating base classes, abstractions, and conventions without scanning unrelated application services.
+2. **Delta-Merging During Feature Planning (`--use-cached-recon`):**
+   - If `<repo_root>/.devkit/base-repo-map.md` exists and cached recon is requested:
+     * Load `<repo_root>/.devkit/base-repo-map.md` as the architectural baseline.
+     * If `--scope` is provided for the feature (e.g. `--scope services/billing`), execute a fast delta-scan on that target subsystem only.
+     * Merge the framework baseline with the subsystem delta and write to `<repo_root>/.devkit/run-state/repo-map.md`.
+     * The persistent `.devkit/base-repo-map.md` remains intact for other feature runs.
+3. **Initializing or Refreshing Base Map (`--init-base-map` / `--update-base-map`):**
+   - If requested, execute thorough framework pattern scanning and persist the output to `<repo_root>/.devkit/base-repo-map.md`.
 
 ---
 
