@@ -1,4 +1,0 @@
-apache-airflow>=2.7.0
-dbt-core>=1.6.0
-pandas>=2.0.0
-pyarrow>=12.0.0
