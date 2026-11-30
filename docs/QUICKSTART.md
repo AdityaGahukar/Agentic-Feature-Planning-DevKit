@@ -29,31 +29,40 @@ The **Feature Planning DevKit** solves this by adding an autonomous **planning s
 
 You have two clean options to add the DevKit to your project:
 
-### Option A: Git Submodule (Recommended for Teams)
-Keep the DevKit connected to your project repository so any team member who clones your project gets planning capabilities automatically:
+### Option A: One-Line Installer Script (Recommended — Fastest & Zero Bloat)
+Install only the runtime files directly into your project in seconds:
 
 ```bash
 # In your target application repository root:
-cd /path/to/my-project
-
-# Add DevKit directly into your project's Antigravity skills directory:
-git submodule add https://github.com/AdityaGahukar/Agentic-Feature-Planning-DevKit.git .agents/skills/feature-planner
-```
-
-### Option B: Quick Installer / Local Copy
-If you prefer not to use submodules, install only the required skill and core files into your project:
-
-```bash
-# In your target application repository root:
-cd /path/to/my-project
-
-# Run the installer from GitHub:
 curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash
 
-# OR copy from a local clone of this DevKit repository:
+# For GitHub Copilot (also sets up .github/agents/):
+curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash -s -- --copilot
+```
+
+### Option B: Git Submodule via `release` Branch (Recommended for Teams)
+Keep the DevKit pinned inside your project repository without pulling development assets (`tests/`, `design/`, `specs/`):
+
+```bash
+# In your target application repository root:
+cd /path/to/my-project
+
+# Add DevKit from the clean distribution branch:
+git submodule add -b release https://github.com/AdityaGahukar/Agentic-Feature-Planning-DevKit.git .agents/skills/feature-planner
+```
+
+### Option C: Direct Local Copy
+If you already have this DevKit cloned on your machine:
+
+```bash
+# In your target application repository root:
 mkdir -p .agents/skills/feature-planner
-cp -r /path/to/Agentic-Feature-Planning-DevKit/adapters/antigravity/* .agents/skills/feature-planner/
 cp -r /path/to/Agentic-Feature-Planning-DevKit/core .agents/skills/feature-planner/
+cp -r /path/to/Agentic-Feature-Planning-DevKit/adapters/antigravity/* .agents/skills/feature-planner/
+
+# For Copilot:
+mkdir -p .github/agents
+cp /path/to/Agentic-Feature-Planning-DevKit/adapters/copilot/*.agent.md .github/agents/
 ```
 
 ---

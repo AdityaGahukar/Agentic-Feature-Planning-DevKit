@@ -9,9 +9,30 @@
 
 You can set up the DevKit in an **existing repository** or a **new repository** in less than 2 minutes.
 
-### Option A: Lean Direct Copy (Recommended — Zero Overhead)
-The cleanest setup that copies **only** the runtime files (~150 KB) without git submodule bloat:
+### Option A: One-Line Installer Script (Fastest & Zero Bloat)
+Run the automated installer in your target repository root to install only the runtime files:
 
+```bash
+# In your target application repository root:
+curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash -s -- --copilot
+
+# (Or run './install.sh --copilot' from a local clone)
+```
+*This installs `.agents/skills/feature-planner/core` and `.github/agents/*.agent.md` directly. No git submodule overhead and no extra development files.*
+
+### Option B: Git Submodule via `release` Branch (Recommended for Teams)
+If your team wants to track DevKit updates via Git without pulling development-only assets (`tests/`, `design/`, `specs/`), point the submodule to the **`release` branch**:
+
+```bash
+# 1. Add submodule from the clean release branch:
+git submodule add -b release https://github.com/AdityaGahukar/Agentic-Feature-Planning-DevKit.git .agents/skills/feature-planner
+
+# 2. Setup Copilot Custom Agents:
+mkdir -p .github/agents
+cp .agents/skills/feature-planner/adapters/copilot/*.agent.md .github/agents/
+```
+
+### Option C: Direct Copy
 ```bash
 # In your target repository root:
 mkdir -p .agents/skills/feature-planner
@@ -20,25 +41,6 @@ mkdir -p .github/agents
 # Copy only core and copilot agents:
 cp -r /path/to/Agentic-Feature-Planning-DevKit/core .agents/skills/feature-planner/
 cp /path/to/Agentic-Feature-Planning-DevKit/adapters/copilot/*.agent.md .github/agents/
-```
-*(Or run `./install.sh --copilot` if you have the repo cloned).*
-
-### Option B: Git Submodule with Sparse Checkout
-If your team wants to track DevKit updates via Git without pulling non-runtime dev files (`tests/`, `design/`):
-
-```bash
-# 1. Add submodule:
-git submodule add --depth 1 https://github.com/AdityaGahukar/Agentic-Feature-Planning-DevKit.git .agents/skills/feature-planner
-
-# 2. Sparse-checkout ONLY runtime folders:
-cd .agents/skills/feature-planner
-git sparse-checkout init --cone
-git sparse-checkout set core adapters/copilot
-cd ../../
-
-# 3. Setup Copilot Custom Agents:
-mkdir -p .github/agents
-cp .agents/skills/feature-planner/adapters/copilot/*.agent.md .github/agents/
 ```
 
 ---

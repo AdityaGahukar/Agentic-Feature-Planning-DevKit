@@ -1,0 +1,5 @@
+# Exclude development, design, and test assets from release archives and export tarballs
+design/ export-ignore
+specs/ export-ignore
+tests/ export-ignore
+.gitignore export-ignore
