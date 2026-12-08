@@ -35,17 +35,18 @@ schema_version: "1"
 
 ## Generated Blueprint Artifacts
 1. [`feature-spec.md`](./feature-spec.md) — Requirements & Acceptance Criteria
-2. [`implementation-plan.md`](./implementation-plan.md) — Architectural strategy & risk register
-3. [`task-breakdown.md`](./task-breakdown.md) — Sequenced task cards with Mermaid DAG
-4. [`validation-plan.md`](./validation-plan.md) — Test cases mapped to acceptance criteria
-5. [`decisions.md`](./decisions.md) — ADRs, assumptions, and open questions
-6. [`plan-run.log`](./plan-run.log) — Full chronological execution audit trail
+2. [`impact-risk.md`](./impact-risk.md) — Blast radius, compatibility, security, and technical risk register
+3. [`implementation-plan.md`](./implementation-plan.md) — Architectural strategy & file summary
+4. [`task-breakdown.md`](./task-breakdown.md) — Sequenced task cards with Mermaid DAG
+5. [`validation-plan.md`](./validation-plan.md) — Test cases mapped to acceptance criteria
+6. [`decisions.md`](./decisions.md) — ADRs, assumptions, and open questions
+7. [`plan-run.log`](./plan-run.log) — Full chronological execution audit trail
 
 ## Top Architectural Decisions & Assumptions
 - **Decision 1:** {{top_decision_summary}}
 - **Assumption 1:** {{top_assumption_summary}}
 
 ## Next Steps for Developer
-1. Review [`feature-spec.md`](./feature-spec.md) and confirm acceptance criteria.
-2. Review [`decisions.md`](./decisions.md) for documented assumptions and open questions.
-3. Pass [`task-breakdown.md`](./task-breakdown.md) to implementation developer or agent harness.
+1. Review [`feature-spec.md`](./feature-spec.md), [`impact-risk.md`](./impact-risk.md), and [`decisions.md`](./decisions.md).
+2. If you want to adjust anything, edit the files or prompt the planner to revise/sync (`Revise plan {{feature_slug}}: ...` or `Sync plan {{feature_slug}}`).
+3. Pass [`task-breakdown.md`](./task-breakdown.md) to an implementation developer or agent harness.

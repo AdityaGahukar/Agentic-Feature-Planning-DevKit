@@ -44,6 +44,8 @@ schema_version: "1"
 - Existing abstractions, base classes, and helpers to reuse.
 
 ## 4. Impact Analysis
+> Full blast radius, compatibility, and security analysis are maintained in [impact-risk.md](./impact-risk.md).
+
 ### 4.1 Files to Modify
 | File Path | Description of Changes |
 |---|---|
@@ -54,11 +56,8 @@ schema_version: "1"
 |---|---|
 | `[NEW FILE: {{new_file_path_1}}]` | {{new_file_purpose_1}} |
 
-### 4.3 Cross-Cutting Concerns
-- Authentication, logging, data validation, and transaction handling.
-
-### 4.4 Backward Compatibility Assessment
-- Assessment of database schemas, API contracts, and client compatibility.
+### 4.3 Cross-Cutting & Compatibility Summary
+- Summary of cross-cutting concerns and backward compatibility (see [impact-risk.md](./impact-risk.md) for full details).
 
 ## 5. Technical Risk Register
 | Risk ID | Description | Likelihood | Impact | Mitigation Strategy |
@@ -66,7 +65,7 @@ schema_version: "1"
 | RISK-001 | {{risk_description}} | Low / Medium / High | Low / Medium / High | {{mitigation_strategy}} |
 
 ## 6. Security Considerations
-- Authentication, authorization, input validation, and sensitive data safeguards.
+- Authentication, authorization, input validation, and sensitive data safeguards (detailed in [impact-risk.md](./impact-risk.md)).
 
 ## 7. Task Summary
 - Refer to [task-breakdown.md](./task-breakdown.md) for full dependency-ordered execution cards.
@@ -79,6 +78,7 @@ schema_version: "1"
 
 ## 9. Related Artifacts
 - [Feature Specification](./feature-spec.md)
+- [Impact & Risk Analysis](./impact-risk.md)
 - [Task Breakdown](./task-breakdown.md)
 - [Validation Plan](./validation-plan.md)
 - [Decisions & ADRs](./decisions.md)

@@ -118,6 +118,11 @@ Open the Copilot Chat panel (`Ctrl+Alt+I` / `Cmd+Alt+I`) and call `@feature-plan
 
   *When `--use-cached-recon` is passed, the `codebase-recon` subagent loads the framework baseline from `.devkit/base-repo-map.md`, scans only the feature scope (`apps/web`), and merges them into `.devkit/run-state/repo-map.md`. The base map stays clean and reusable across features!*
 
+- **Review Gate & Clarifications (`--review-gates` / `--clarify`):**
+  By default, Copilot asks clarifying questions whenever it hits genuine design choices or risky assumptions (at Intake, after Architecture, or after Impact & Risk) and gives Recommended Defaults—reply `"use defaults"` anytime to go fast.
+  - To always pause after `impact-risk.md` before tasks are generated: add `--review-gates`.
+  - To skip interactive questions and auto-pick safe defaults: add `--clarify minimal`.
+
 ---
 
 ## 🔄 4. How the Large Repo Subagent Works
@@ -138,8 +143,9 @@ All planning artifacts are written to `<repo-root>/.devkit/plans/<feature-slug>/
 ```text
 .devkit/plans/auth-rate-limiting/
 ├── feature-spec.md         # Requirements (FR-xxx), user stories, and acceptance criteria
-├── implementation-plan.md  # Grounded file modifications & architectural approach
-├── task-breakdown.md       # Phased atomic tasks (TASK-xxx) with dependency DAG
+├── impact-risk.md          # Blast radius, backward compatibility, security & risk register
+├── implementation-plan.md  # Architectural approach & file summary
+├── task-breakdown.md       # Phased atomic tasks (TASK-001) with dependency DAG
 ├── validation-plan.md      # Test specifications (TC-xxx) mapped to ACs
 ├── decisions.md            # Architecture Decision Records (ADRs) & trade-offs
 └── run-summary.md          # 10-point Quality Gate verification audit
@@ -147,7 +153,25 @@ All planning artifacts are written to `<repo-root>/.devkit/plans/<feature-slug>/
 
 ---
 
-## 🛠️ 6. Executing the Plan with Copilot
+## ✏️ 6. Editing or Updating a Plan (Keeping All `.md` Files Consistent)
+
+Because the Blueprint files are cross-linked (`FR-xxx` → `TASK-xxx` and `AC-xxx` → `TC-xxx`), use `@feature-planner` so every file stays in sync:
+
+- **Option 1: Ask Copilot to make the change**
+  ```text
+  @feature-planner Revise plan auth-rate-limiting: Switch rate limit store from in-memory to Redis
+  ```
+- **Option 2: Edit the `.md` files yourself, then sync**
+  Edit `feature-spec.md`, `decisions.md`, or `impact-risk.md` directly in VS Code, then run:
+  ```text
+  @feature-planner Sync plan auth-rate-limiting after manual edits
+  ```
+
+Copilot updates the affected downstream files (`impact-risk.md`, `implementation-plan.md`, `task-breakdown.md`, `validation-plan.md`) and re-runs the Quality Gate checks automatically.
+
+---
+
+## 🛠️ 7. Executing the Plan with Copilot
 
 After reviewing the Blueprint, use Copilot to implement it task-by-task with zero confusion:
 
@@ -160,7 +184,7 @@ Because Copilot now references exact grounded file paths, existing repo conventi
 
 ---
 
-## ⏸️ 7. Crash Recovery & Resuming Interrupted Plans
+## ⏸️ 8. Crash Recovery & Resuming Interrupted Plans
 
 If your network drops, you hit a rate limit, or the session ends prematurely:
 - **In the same chat:** Simply type `continue`.

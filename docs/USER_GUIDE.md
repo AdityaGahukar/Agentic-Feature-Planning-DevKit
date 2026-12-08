@@ -51,27 +51,27 @@ Developers can obtain and install the DevKit into any project using one of the m
 
 You do **not** need a separate repository containing just `core/` and `adapters/`. Because the DevKit is lightweight (~680 KB total), you can install it using any of these methods:
 
-### Method 1: Git Submodule (Best for Teams)
-Keep the DevKit pinned inside your application repository so all team members have access:
+### Method 1: Git Submodule via `release` Branch (Best for Teams)
+Keep the DevKit pinned inside your application repository without pulling development assets (`tests/`, `design/`, `specs/`):
 
 ```bash
 # In your target application repository:
-git submodule add https://github.com/AdityaGahukar/Agentic-Feature-Planning-DevKit.git .agents/skills/feature-planner
+git submodule add -b release https://github.com/AdityaGahukar/Agentic-Feature-Planning-DevKit.git .agents/skills/feature-planner
 ```
 
-### Method 2: One-Line Installer Script
+### Method 2: One-Line Installer Script (Universal for Any AI Assistant)
 Run the automated installer in your target project root:
 ```bash
-# For Antigravity (Default):
+# Universal for Google Antigravity, Cursor, Claude Code, Windsurf, Cline:
 curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash
 
-# For GitHub Copilot:
+# For GitHub Copilot (also configures .github/agents/):
 curl -fsSL https://raw.githubusercontent.com/AdityaGahukar/Agentic-Feature-Planning-DevKit/main/install.sh | bash -s -- --copilot
 
 # OR from a local clone on your machine:
 /path/to/Agentic-Feature-Planning-DevKit/install.sh --copilot
 ```
-This automatically places the skill files and portable core into `.agents/skills/feature-planner/`, and copies `adapters/copilot/*.agent.md` into `.github/agents/`.
+This automatically places the skill files and portable core into `.agents/skills/feature-planner/` (enabling Antigravity and any instruction-injected LLM), and copies `adapters/copilot/*.agent.md` into `.github/agents/` for GitHub Copilot.
 
 ### Method 3: Global Installation (Available across all local projects)
 To make the skill automatically available in every project on your machine:
@@ -138,12 +138,13 @@ Because `core/orchestrator.md` is pure Markdown, you can run the DevKit directly
 
 ## 6. What will it generate?
 
-Every planning run produces six cohesive documents:
+Every planning run produces seven cohesive documents:
 
 | Document | Purpose |
 |---|---|
 | **`feature-spec.md`** | User stories, functional requirements (`FR-xxx`), and testable acceptance criteria (`AC-xxx`). |
-| **`implementation-plan.md`** | Architecture strategy, affected existing files, new files to create, and technical risks. |
+| **`impact-risk.md`** | Persistent blast radius (files to modify/create), compatibility, security analysis, and `RISK-xxx` register. |
+| **`implementation-plan.md`** | Architecture strategy, code reuse opportunities, and summary linking to `impact-risk.md`. |
 | **`task-breakdown.md`** | Phased task cards (`TASK-xxx`) with file paths, instructions, and an editable Mermaid dependency diagram. |
 | **`validation-plan.md`** | Concrete test cases (`TC-xxx`) mapped 1-to-1 to each acceptance criterion using your project's test framework. |
 | **`decisions.md`** | Architecture Decision Records (ADRs) explaining choices made and alternative options rejected. |
@@ -165,6 +166,7 @@ my-project/
     └── plans/
         └── retry-handling-stripe/   <-- Permanent Blueprint folder
             ├── feature-spec.md
+            ├── impact-risk.md
             ├── implementation-plan.md
             ├── task-breakdown.md
             ├── validation-plan.md
@@ -173,6 +175,13 @@ my-project/
 ```
 
 You do not need to create `.devkit/` manually; the DevKit creates it automatically.
+
+### Editing or Updating a Plan Later
+If you want to change decisions, requirements, or risks after reviewing the `.md` files:
+- **Ask the planner to revise it:** `@feature-planner Revise plan retry-handling-stripe: <what to change>` (or `Revise plan <slug>: <change>` in Antigravity)
+- **Or edit the `.md` files manually and sync:** `@feature-planner Sync plan retry-handling-stripe after manual edits` (or `Sync plan <slug> after manual edits` in Antigravity)
+
+The planner cascades your changes through downstream tasks and test cases and re-verifies the Quality Gate automatically.
 
 ---
 

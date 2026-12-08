@@ -25,13 +25,14 @@ Any conforming harness adapter must fulfill the following four capabilities:
 - The agent must be directed to read individual stage instructions from `core/stages/` as instructed by the master orchestrator.
 
 ### Primitive 3: Human Clarification Relay (Interactive Harnesses)
-- If Stage 1 detects a **Tier 4 Critical Ambiguity**, the adapter must relay the batched question list (maximum 5) to the user and wait for input.
-- Once user input is received, the adapter injects the answers into the session context to resume Stage 2.
-- **Headless Fallback:** In non-interactive or batch environments, the adapter must instruct the agent to select the safe recommended default automatically and log the choice under `decisions.md`.
+- If any planning stage boundary (Stages 1, 3, 4, or 5) detects unresolved **Tier 4 Critical Ambiguities**, **Tier 3 Design Choices**, or non-trivial assumptions per `core/rubrics/evidence_rubric.md`, the adapter relays the batched question list (uncapped, each with a Recommended Default) to the user and waits for input.
+- Once user input is received (or `"use defaults"`), the adapter injects the answers into the session context to resume the pipeline.
+- **Headless Fallback:** In non-interactive or batch environments (`clarifyMode: "minimal"`), the adapter instructs the agent to select the safe recommended default automatically and log each choice under `decisions.md`.
 
-### Primitive 4: CLI & Tool Independence
+### Primitive 4: CLI & Tool Independence & Revision Sync
 - The harness must **not** require an external compiled binary, database, or background service.
 - Standard LLM tool-calling capabilities (`read_file`, `write_file`, and optionally a command runner for directory listings or `git status`) are completely sufficient.
+- **Blueprint Revisions:** The harness should support `core/revision_protocol.md` so post-plan edits cascade consistently across all `.devkit/plans/<slug>/` files and re-run Stage 8 Quality Gates.
 
 ### Primitive 5 (Optional / Scaling): Large Codebase & Subagent Context Offloading
 For large repositories, monorepos, and multi-tier systems:

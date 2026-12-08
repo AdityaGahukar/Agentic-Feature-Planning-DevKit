@@ -2,7 +2,8 @@
 
 > **Stage ID:** STAGE-05  
 > **Reads:** `<repo_root>/.devkit/plans/<feature-slug>/feature-spec.md`, `<repo_root>/.devkit/run-state/architecture.md`, `<repo_root>/.devkit/run-state/repo-map.md`  
-> **Writes:** In-memory impact model (consumed directly by Stage 6)  
+> **Writes:** `<repo_root>/.devkit/plans/<feature-slug>/impact-risk.md` (persistent Blueprint artifact consumed by Stage 6)  
+> **Template Reference:** `core/templates/impact_risk_template.md`  
 > **Rubric Reference:** `core/rubrics/evidence_rubric.md`  
 
 ---
@@ -63,15 +64,20 @@ Construct a structured risk table containing at least 1–3 technical risks. Eac
 
 ---
 
-### Step 5.5: Checkpoint Transition
-1. Package the impact model (files to modify, files to create, compatibility notes, risk register) into structured working memory.
+### Step 5.5: Persist `impact-risk.md` & Post-Impact Clarification Check
+1. Populate `core/templates/impact_risk_template.md` with the file target inventory (`Modify` and `[NEW FILE: ...]`), cross-cutting & backward compatibility assessment, security/performance blast radius, and technical risk register (`RISK-xxx`).
 2. Verify that all existing file targets have been confirmed against disk or `repo-map.md`.
-3. Update `stage-log.md` marking Stage 5 as `COMPLETED`.
+3. Save the persistent deliverable to `<repo_root>/.devkit/plans/<feature-slug>/impact-risk.md` (with front-matter `status: "draft"`).
+4. **High-Risk / Breaking-Change Clarification Check:**
+   - If backward-compatibility breaks, schema migrations, or security/operational trade-offs trigger Tier 3 or Tier 4 questions in `interactive` mode (`core/rubrics/evidence_rubric.md`), batch those questions with Recommended Defaults (and link `<repo_root>/.devkit/plans/<feature-slug>/impact-risk.md` so the user can review it) and **PAUSE** before Stage 6 decomposes tasks.
+   - If `--review-gates` was passed, pause here so the developer can review and adjust `impact-risk.md` before Stage 6.
+5. Update `stage-log.md` marking Stage 5 as `COMPLETED`.
 
 ---
 
 ## 3. Post-Condition Checklist
 Before transitioning to Stage 6, verify:
+- [ ] `<repo_root>/.devkit/plans/<feature-slug>/impact-risk.md` exists on disk.
 - [ ] List of existing files to modify contains only verified repository paths.
 - [ ] Prospective files are explicitly formatted as `[NEW FILE: <path>]`.
 - [ ] Backward compatibility and security considerations are analyzed.

@@ -34,11 +34,11 @@ jobs:
 
       - name: Sync and prune on release branch
         run: |
-          git checkout release
-          git merge origin/main --no-edit || true
+          git checkout -B release origin/release
+          git merge origin/main --no-ff --no-commit --no-edit || true
           rm -rf design specs tests
           git add -A
-          if git diff-index --quiet HEAD --; then
+          if git diff --cached --quiet; then
             echo "No changes to sync to release."
           else
             git commit -m "chore(release): auto-sync runtime assets from main [skip ci]"

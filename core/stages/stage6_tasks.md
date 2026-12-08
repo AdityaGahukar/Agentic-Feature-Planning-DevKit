@@ -1,7 +1,7 @@
 # Stage 6: Task Decomposition & DAG Instruction
 
 > **Stage ID:** STAGE-06  
-> **Reads:** `<repo_root>/.devkit/plans/<feature-slug>/feature-spec.md`, Stage 5 impact model, `<repo_root>/.devkit/run-state/conventions.md`, `<repo_root>/.devkit/run-state/architecture.md`  
+> **Reads:** `<repo_root>/.devkit/plans/<feature-slug>/feature-spec.md`, `<repo_root>/.devkit/plans/<feature-slug>/impact-risk.md`, `<repo_root>/.devkit/run-state/conventions.md`, `<repo_root>/.devkit/run-state/architecture.md`  
 > **Writes:** `<repo_root>/.devkit/plans/<feature-slug>/task-breakdown.md`, `<repo_root>/.devkit/plans/<feature-slug>/implementation-plan.md`  
 > **Template References:** `core/templates/task_breakdown_template.md`, `core/templates/implementation_plan_template.md`  
 
@@ -67,8 +67,8 @@ Execute the path grounding invariant before finalizing any task card:
      * Executive Summary.
      * Repository Context (archetype, inferred architecture `[INFERRED]`, conventions).
      * Implementation Strategy & Approach narrative.
-     * Impact Analysis (files to modify, prospective new files `[NEW FILE]`).
-     * Technical Risk Register (from Stage 5).
+     * Impact Analysis summary (linking to [impact-risk.md](./impact-risk.md) for full details).
+     * Technical Risk Register summary (from `impact-risk.md`).
      * Security Considerations.
      * Definition of Done.
    - Save to `<repo_root>/.devkit/plans/<feature-slug>/implementation-plan.md`.

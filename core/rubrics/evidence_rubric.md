@@ -17,19 +17,16 @@ This rubric defines the deterministic rules by which the DevKit evaluates techni
 ### Tier 2: Reasonable Assumption
 - **Definition:** The codebase is silent or provides no direct signal, but a standard industry convention provides a safe, low-risk, conservative default.
 - **Agent Action:**
-  - Adopt the default choice without asking the developer.
-  - Record the decision in artifacts as `[ASSUMPTION: reasonable-default]`.
-  - Document the risk if wrong as "Low".
-- **Example:** The repository has REST endpoints with no pagination standard defined. The feature adds a listing endpoint. The agent defaults to standard `limit` and `offset` query parameters.
+  - In **`interactive` mode** (default for chat harnesses): if the assumption has **Medium/High impact** or could meaningfully diverge from developer preferences, include it in the current stage's batched clarification prompt with the safe default pre-selected. If **Low risk / trivial** (e.g., standard HTTP status codes), adopt the default and log it as `[ASSUMPTION: reasonable-default]`.
+  - In **`minimal` / headless mode**: adopt the default choice without pausing, document risk as "Low", and log as `[ASSUMPTION: reasonable-default]`.
+- **Example:** The repository has REST endpoints with no pagination standard defined. The feature adds a listing endpoint. The agent defaults to standard `limit` and `offset` query parameters (or asks if pagination style is non-trivial).
 
 ### Tier 3: Design Choice
-- **Definition:** Multiple valid technical or architectural approaches exist with meaningful trade-offs. The codebase does not dictate the choice, but the decision is non-blocking and does not prevent implementation planning.
+- **Definition:** Multiple valid technical or architectural approaches exist with meaningful trade-offs. The codebase does not dictate the choice.
 - **Agent Action:**
-  - Select the most conservative, modular, and reversible option.
-  - Create a formal Architecture Decision Record (ADR) in `decisions.md`.
-  - List the rejected alternatives and the rationale for rejection.
-  - Do NOT pause execution or ask the developer.
-- **Example:** A new service needs to parse CSV files. It could use an external library or custom stream parser. The agent selects the standard library/existing parser, documents ADR-001, and notes the alternative.
+  - In **`interactive` mode** (default for chat harnesses): **PAUSE at the stage boundary** and ask the developer to choose (with a clear Recommended Default and trade-offs), then record the confirmed choice as an Architecture Decision Record (ADR) in `decisions.md`.
+  - In **`minimal` / headless mode**: select the most conservative, modular, and reversible option, create an ADR in `decisions.md` listing rejected alternatives, and do NOT pause.
+- **Example:** A new service needs to parse CSV files or store rate-limit counters. It could use an external library/Redis or in-memory/standard parser.
 
 ### Tier 4: Critical Ambiguity
 - **Definition:** A fundamental contradiction in requirements or missing core business logic that prevents deterministic planning. ALL THREE of the following conditions must be met:
@@ -37,26 +34,28 @@ This rubric defines the deterministic rules by which the DevKit evaluates techni
   2. The answer cannot be inferred from repository code or safe defaults.
   3. A wrong assumption would require rewriting major portions of the feature.
 - **Agent Action:**
-  - **PAUSE** execution immediately at the end of Stage 1.
-  - Format a batched, numbered list of questions (maximum 5).
-  - Present the questions to the developer with context, implications, and a recommended default.
-  - Await developer answers, record them in `intake.md`, and resume automatically.
+  - **PAUSE** execution immediately at the end of the stage where the ambiguity is discovered (Stage 1, Stage 3, Stage 4, or Stage 5).
+  - Present **all** genuine unresolved questions (no artificial 5-question cap), formatted clearly with context, options, and a Recommended Default.
+  - Await developer answers, record them in the stage checkpoint (`intake.md`, `architecture.md`, or `decisions.md`), and resume automatically.
 
 ---
 
-## 2. Batched Clarification Protocol & Constraints
+## 2. Multi-Stage Batched Clarification Protocol & Constraints
 
-When a Tier 4 Critical Ambiguity occurs, the agent must adhere to these strict constraints:
-1. **Single Pause Only:** Clarifications are permitted **only once** per planning run, immediately following Stage 1 Intake. The agent is strictly prohibited from interrupting during Stages 2 through 8.
-2. **Maximum 5 Questions:** Never present more than 5 questions in the batched prompt.
-3. **Structured Question Format:**
+When ambiguities, design choices (Tier 3), or non-trivial assumptions (Tier 2) arise, the agent must adhere to these rules:
+1. **Never Spam Tier 1 Facts:** Never ask the developer about decisions already corroborated by existing repository code (`Tier 1: Evidence-Supported`).
+2. **Stage-Boundary Batching (Stages 1, 3, 4, 5):** Clarifications are **not restricted to Stage 1 only**. Whenever new unknowns or architectural trade-offs are uncovered after inspecting real code (e.g. after Stage 3 Architecture or Stage 5 Impact & Risk), batch all questions for that stage together and pause once at that stage boundary rather than interrupting mid-step.
+3. **Uncapped Questions When Needed:** Ask every genuine unresolved question rather than truncating at an arbitrary limit. Keep each question concise so the developer can answer rapidly (e.g. `1A, 2B, or "use defaults"`).
+4. **Structured Question Format:**
    ```markdown
-   ### Critical Clarification Required
+   ### ⚠️ Clarification & Design Decisions Needed (Stage <N>)
 
-   1. [Question Title]
+   Please confirm the following choices before I proceed (reply with option letters, custom notes, or `"use defaults"`):
+
+   1. [Question Title] *(Tier 3 Design Choice / Tier 4 Critical Ambiguity)*
       - **Context:** Why this cannot be inferred from the codebase.
       - **Option A:** [Description and architectural impact]
       - **Option B:** [Description and architectural impact]
-      - **Recommended Default:** [Option selected if unanswered]
+      - **Recommended Default:** [Option selected if unanswered or `"use defaults"`]
    ```
-4. **Headless / Non-Answer Fallback:** If the developer does not respond or the harness runs in a non-interactive mode, the agent adopts the recommended default, logs the choice as `[ASSUMPTION: reasonable-default (unanswered)]`, and proceeds autonomously.
+5. **Fast-Reply & Headless Fallback:** If the developer replies `"use defaults"` (or the harness runs in `--clarify minimal` / non-interactive mode), the agent adopts the recommended defaults, logs each choice as `[ASSUMPTION: reasonable-default (default-accepted)]` or an ADR in `decisions.md`, and proceeds autonomously.
