@@ -3,7 +3,7 @@
 > **Autonomous, repository-aware feature planning for AI coding agents.**  
 > Go from a feature idea to a validated, executable implementation **Blueprint** before writing a single line of code.
 
-[![Test Suite](https://img.shields.io/badge/tests-37%2F37%20passing-brightgreen.svg)]()
+[![Test Suite](https://img.shields.io/badge/tests-38%2F38%20passing-brightgreen.svg)]()
 [![Architecture](https://img.shields.io/badge/core-100%25%20portable%20markdown-blue.svg)]()
 [![Safety](https://img.shields.io/badge/safety-zero%20app%20mutation-success.svg)]()
 [![Runtime](https://img.shields.io/badge/runtimes-Antigravity%20%7C%20GitHub%20Copilot-orange.svg)]()

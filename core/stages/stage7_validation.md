@@ -1,7 +1,7 @@
 # Stage 7: Validation Planning Instruction
 
 > **Stage ID:** STAGE-07  
-> **Reads:** `<repo_root>/.devkit/plans/<feature-slug>/feature-spec.md`, `<repo_root>/.devkit/plans/<feature-slug>/task-breakdown.md`, `<repo_root>/.devkit/run-state/repo-map.md`, `<repo_root>/.devkit/run-state/conventions.md`  
+> **Reads:** `<repo_root>/.devkit/plans/<feature-slug>/feature-spec.md`, `<repo_root>/.devkit/plans/<feature-slug>/impact-risk.md`, `<repo_root>/.devkit/plans/<feature-slug>/task-breakdown.md`, `<repo_root>/.devkit/run-state/repo-map.md`, `<repo_root>/.devkit/run-state/conventions.md`  
 > **Writes:** `<repo_root>/.devkit/plans/<feature-slug>/validation-plan.md`  
 > **Template Reference:** `core/templates/validation_plan_template.md`  
 
@@ -42,11 +42,13 @@ Iterate through every Functional Requirement (`FR-xxx`) and its Acceptance Crite
 
 ---
 
-### Step 7.3: Existing Tests Requiring Updates
-1. Identify existing test suites that might fail due to schema changes or route additions.
+### Step 7.3: Existing Tests Requiring Updates & Downstream Regression Checks
+1. Identify existing test suites that might fail due to schema changes, route additions, or semantic changes.
 2. For each affected test file:
    - Record exact path.
    - Describe necessary modifications to keep existing tests passing.
+3. **Downstream Logical & Data Regression Cases (from `impact-risk.md`):**
+   - For every downstream consumer, derived model/table, event subscriber, or shared helper listed in `impact-risk.md` Section 2, define regression or parity/reconciliation test cases (e.g., comparing downstream outputs before vs. after, contract tests for subscribers, or cache/backfill verification).
 
 ---
 

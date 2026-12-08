@@ -26,34 +26,48 @@ schema_version: "1"
 
 ---
 
-## 2. Cross-Cutting & Backward Compatibility Assessment
+## 2. Downstream Logical & Data Propagation (Semantic Blast Radius)
 
-### 2.1 Cross-Cutting Concerns
+> Traces indirect downstream consumers affected by changes to business logic, data semantics, state rules, or shared contracts—even when schemas or signatures stay syntactically unchanged.
+
+### 2.1 Downstream Consumer & Lineage Matrix
+| Upstream Entity / Source | Logical or Semantic Change | Downstream Consumers (Files / Models / Services) | Backfill / Cache / Migration Required? | Required Downstream Action |
+|---|---|---|---|---|
+| `{{upstream_entity}}` | {{logical_change_summary}} | {{downstream_consumers_list}} | Yes / No (`{{backfill_note}}`) | {{required_action}} |
+
+### 2.2 External & Cross-Repo Consumer Risks
+- **Unobserved External Consumers:** {{external_consumer_risk_or_none}} *(flag `[EXTERNAL CONSUMER RISK]` if shared tables, events, or public APIs may have readers outside this repo)*.
+
+---
+
+## 3. Cross-Cutting & Backward Compatibility Assessment
+
+### 3.1 Cross-Cutting Concerns
 - **Authentication & Authorization:** {{auth_impact}}
 - **Logging & Telemetry:** {{logging_impact}}
 - **Transactions & Caching:** {{transaction_cache_impact}}
 
-### 2.2 Backward Compatibility
+### 3.2 Backward Compatibility
 - **Database & Schema Changes:** {{schema_compatibility}}
 - **API & Contract Changes:** {{api_compatibility}}
 - **Client & Downstream Impact:** {{client_compatibility}}
 
 ---
 
-## 3. Security & Performance Blast Radius
+## 4. Security & Performance Blast Radius
 
-### 3.1 Security Vulnerability Surface
+### 4.1 Security Vulnerability Surface
 - **Input Validation & Sanitization:** {{input_validation_notes}}
 - **Access Control & Auth Guards:** {{access_control_notes}}
 - **Data Privacy & Secret Masking:** {{data_privacy_notes}}
 
-### 3.2 Resource & Performance Constraints
+### 4.2 Resource & Performance Constraints
 - **Database Queries & Indexing:** {{db_perf_notes}}
 - **Memory, CPU & I/O:** {{compute_perf_notes}}
 
 ---
 
-## 4. Technical Risk Register
+## 5. Technical Risk Register
 
 | Risk ID | Description | Likelihood | Impact | Mitigation Strategy |
 |---|---|---|---|---|
@@ -61,7 +75,7 @@ schema_version: "1"
 
 ---
 
-## 5. Related Artifacts
+## 6. Related Artifacts
 - [Feature Specification](./feature-spec.md)
 - [Implementation Plan](./implementation-plan.md)
 - [Task Breakdown](./task-breakdown.md)
