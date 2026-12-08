@@ -170,5 +170,27 @@ class TestCopilotAdapter(unittest.TestCase):
         self.assertIn("Sync plan", rev)
         self.assertIn("Stage 8", rev)
 
+    def test_downstream_logical_propagation_analysis(self):
+        impact_tpl = os.path.join(self.root_dir, "core", "templates", "impact_risk_template.md")
+        stage5_doc = os.path.join(self.root_dir, "core", "stages", "stage5_impact_risk.md")
+        stage6_doc = os.path.join(self.root_dir, "core", "stages", "stage6_tasks.md")
+        stage7_doc = os.path.join(self.root_dir, "core", "stages", "stage7_validation.md")
+
+        with open(impact_tpl, "r") as f:
+            tpl = f.read()
+        with open(stage5_doc, "r") as f:
+            s5 = f.read()
+        with open(stage6_doc, "r") as f:
+            s6 = f.read()
+        with open(stage7_doc, "r") as f:
+            s7 = f.read()
+
+        self.assertIn("Downstream Logical & Data Propagation", tpl)
+        self.assertIn("[EXTERNAL CONSUMER RISK]", tpl)
+        self.assertIn("Downstream Logical & Data Propagation Analysis", s5)
+        self.assertIn("[EXTERNAL CONSUMER RISK]", s5)
+        self.assertIn("Downstream Consumers, Backfills & Verification", s6)
+        self.assertIn("Downstream Logical & Data Regression Cases", s7)
+
 if __name__ == "__main__":
     unittest.main()

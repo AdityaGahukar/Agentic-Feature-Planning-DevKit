@@ -127,10 +127,10 @@ Outputs:
 - Read `feature-spec.md`, `architecture.md`, and `repo-map.md`.
 - Mark Stage 5 as `IN_PROGRESS` in `stage-log.md`.
 - Read and follow instructions in `core/stages/stage5_impact_risk.md`.
-- Identify files to modify, prospective files to create (`[NEW FILE]`), evaluate backward compatibility, and construct the technical risk register.
+- Identify files to modify, prospective files to create (`[NEW FILE]`), trace downstream logical/data propagation across consumers, evaluate backward compatibility, and construct the technical risk register.
 - Write persistent `<repo_root>/.devkit/plans/<feature-slug>/impact-risk.md` using `core/templates/impact_risk_template.md`.
 - **Post-Impact Clarification / Review Gate:**
-  - If breaking changes, migrations, or security trade-offs trigger Tier 3/4 questions (`interactive` mode), or if `review_gates == true`, share `impact-risk.md` with batched questions/defaults and **PAUSE** before Stage 6.
+  - If downstream propagation, `[EXTERNAL CONSUMER RISK]`, breaking changes, migrations, or security trade-offs trigger Tier 3/4 questions (`interactive` mode), or if `review_gates == true`, share `impact-risk.md` with batched questions/defaults and **PAUSE** before Stage 6.
 - Mark Stage 5 as `COMPLETED` in `stage-log.md`.
 
 ---

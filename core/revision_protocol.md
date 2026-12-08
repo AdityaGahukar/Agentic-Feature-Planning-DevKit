@@ -68,8 +68,8 @@ Always read the entire `.devkit/plans/<feature-slug>/` directory first, identify
   - Ensure every `AC-xxx` is linked to at least one `TC-xxx` in `validation-plan.md`.
   - Update `impact-risk.md` if new files, schema changes, or security risks are introduced.
 - **If Impact & Risks changed (`impact-risk.md`):**
-  - Sync modified/`[NEW FILE]` paths into `implementation-plan.md` and `task-breakdown.md`.
-  - Ensure risk mitigations are reflected in `TASK-xxx` instructions/notes and `TC-xxx` edge-case tests.
+  - Sync modified/`[NEW FILE]` paths and any newly impacted downstream consumers or backfill steps into `implementation-plan.md` and `task-breakdown.md`.
+  - Ensure risk mitigations and downstream semantic regression checks are reflected in `TASK-xxx` instructions/notes and `TC-xxx` validation tests.
 - **If Tasks changed (`task-breakdown.md`):**
   - Re-verify `Depends on:` edges and regenerate the Mermaid DAG so it remains strictly acyclic (`QG-H2`).
   - Re-check `FR-xxx` coverage (`QG-H3`) and file path grounding (`QG-H1`).

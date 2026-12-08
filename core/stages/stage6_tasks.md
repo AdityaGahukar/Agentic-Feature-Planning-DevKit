@@ -20,7 +20,7 @@ Break the implementation down into discrete, sequenced tasks grouped into logica
 - **Phase 1: Foundation & Data Models:** Schemas, migrations, domain entities, base interfaces.
 - **Phase 2: Business Logic & Service Layer:** Core domain logic, service abstractions, validations.
 - **Phase 3: API & Presentation Layer:** Routes, controllers, serializers, UI components.
-- **Phase 4: Integration & Verification:** Integration tests, manual verification, documentation.
+- **Phase 4: Downstream Consumers, Backfills & Verification:** Downstream consumer/derived model updates, historical backfills or cache invalidations (from `impact-risk.md` Section 2), integration tests, and documentation.
 
 #### Task Card Specification Requirements
 Each task must be assigned a unique identifier (`TASK-001`, `TASK-002`, etc.) and contain:
