@@ -139,6 +139,36 @@ class TestCopilotAdapter(unittest.TestCase):
         # Readme assertions
         self.assertIn("GitHub Copilot", rm_content)
         self.assertIn("--init-base-map", rm_content)
+        self.assertIn("impact-risk.md", rm_content)
+        self.assertIn("Revise plan", rm_content)
+        self.assertIn("Sync plan", rm_content)
+        self.assertIn("Revise plan", qs_content)
+        self.assertIn("Sync plan", qs_content)
+        self.assertIn("impact-risk.md", ug_content)
+
+    def test_persistent_impact_risk_and_revision_protocol(self):
+        impact_tpl = os.path.join(self.root_dir, "core", "templates", "impact_risk_template.md")
+        revision_doc = os.path.join(self.root_dir, "core", "revision_protocol.md")
+        stage5_doc = os.path.join(self.root_dir, "core", "stages", "stage5_impact_risk.md")
+        rubric_doc = os.path.join(self.root_dir, "core", "rubrics", "evidence_rubric.md")
+
+        self.assertTrue(os.path.exists(impact_tpl), "impact_risk_template.md must exist")
+        self.assertTrue(os.path.exists(revision_doc), "revision_protocol.md must exist")
+
+        with open(stage5_doc, "r") as f:
+            s5 = f.read()
+        with open(rubric_doc, "r") as f:
+            rubric = f.read()
+        with open(revision_doc, "r") as f:
+            rev = f.read()
+
+        self.assertIn("impact-risk.md", s5)
+        self.assertIn("--review-gates", s5)
+        self.assertNotIn("maximum 5", rubric.lower())
+        self.assertIn("Stages 1, 3, 4, 5", rubric)
+        self.assertIn("Revise plan", rev)
+        self.assertIn("Sync plan", rev)
+        self.assertIn("Stage 8", rev)
 
 if __name__ == "__main__":
     unittest.main()

@@ -31,6 +31,9 @@ Inputs:
   - depth: Planning depth ("auto" | "shallow" | "deep", default: "auto")
   - feature_id_override: Optional slug override (default: null)
   - base_map_mode: Optional ("use-cached" | "init" | "standard", default: "standard")
+  - clarify_mode: Optional ("interactive" | "minimal", default: "interactive" in chat harnesses, "minimal" in headless)
+  - review_gates: Optional boolean (pause after Stage 5 impact-risk.md if true, default: false)
+  - revision_mode: Optional ("revise" | "sync" | null, default: null — invokes core/revision_protocol.md)
 
 Outputs:
   - Complete Blueprint suite in repo_root/.devkit/plans/<feature-slug>/
@@ -72,11 +75,11 @@ Outputs:
 - Read and follow instructions in `core/stages/stage1_intake.md`.
 - Mark Stage 1 as `IN_PROGRESS` in `stage-log.md`.
 - Derive `feature_slug` and evaluate feature against `core/rubrics/evidence_rubric.md`.
-- **Conditional Branch (Critical Ambiguity):**
-  - If a Tier 4 Critical Ambiguity is detected:
-    - Format batched question list (maximum 5).
+- **Conditional Branch (Clarifications & Assumptions):**
+  - If unresolved Tier 4 ambiguities or early Tier 3 design choices are detected (`interactive` mode):
+    - Format all genuine questions in a batched list (no hard cap, each with a Recommended Default).
     - Present to developer via harness interface and **PAUSE**.
-    - Upon receiving answers, record them in `.devkit/run-state/intake.md`.
+    - Upon receiving answers (or `"use defaults"`), record them in `.devkit/run-state/intake.md`.
 - Write `.devkit/run-state/intake.md`.
 - Mark Stage 1 as `COMPLETED` in `stage-log.md`.
 
@@ -103,6 +106,7 @@ Outputs:
 - Mark Stage 3 as `IN_PROGRESS` in `stage-log.md`.
 - Read and follow instructions in `core/stages/stage3_architecture.md`.
 - Map module boundaries, infer architecture (`[INFERRED]`), extract conventions across 7 dimensions.
+- **Post-Recon Clarification Check (`interactive` mode):** If inspecting real code uncovered conflicting patterns, Tier 3 design choices, or Tier 4 ambiguities, batch those questions with Recommended Defaults and **PAUSE** before Stage 4.
 - Write `.devkit/run-state/architecture.md` and `.devkit/run-state/conventions.md`.
 - Mark Stage 3 as `COMPLETED` in `stage-log.md`.
 
@@ -124,13 +128,15 @@ Outputs:
 - Mark Stage 5 as `IN_PROGRESS` in `stage-log.md`.
 - Read and follow instructions in `core/stages/stage5_impact_risk.md`.
 - Identify files to modify, prospective files to create (`[NEW FILE]`), evaluate backward compatibility, and construct the technical risk register.
-- Formulate the impact model in memory for Stage 6.
+- Write persistent `<repo_root>/.devkit/plans/<feature-slug>/impact-risk.md` using `core/templates/impact_risk_template.md`.
+- **Post-Impact Clarification / Review Gate:**
+  - If breaking changes, migrations, or security trade-offs trigger Tier 3/4 questions (`interactive` mode), or if `review_gates == true`, share `impact-risk.md` with batched questions/defaults and **PAUSE** before Stage 6.
 - Mark Stage 5 as `COMPLETED` in `stage-log.md`.
 
 ---
 
 #### Step 6: Execute Stage 6 (Task Decomposition)
-- Read `feature-spec.md`, Stage 5 impact model, and `conventions.md`.
+- Read `feature-spec.md`, `impact-risk.md`, and `conventions.md`.
 - Mark Stage 6 as `IN_PROGRESS` in `stage-log.md`.
 - Read and follow instructions in `core/stages/stage6_tasks.md`.
 - Decompose feature into dependency-ordered atomic tasks (`TASK-xxx`) with verified paths or `[NEW FILE]` tags.
@@ -179,7 +185,14 @@ If an agent session was terminated mid-run (e.g. timeout or context exhaustion):
 
 ---
 
-## 4. Error Handling & Abort Procedures
+## 4. Post-Plan Revisions & Manual Edit Sync
+
+If the developer requests edits to an existing Blueprint (`Revise plan <slug>: <change>`) or edits `.devkit/plans/<slug>/*.md` manually (`Sync plan <slug> after manual edits`):
+- Follow [`core/revision_protocol.md`](./revision_protocol.md) to cascade changes top-down (`decisions.md` / `feature-spec.md` → `impact-risk.md` → `implementation-plan.md` → `task-breakdown.md` → `validation-plan.md`) and re-run Stage 8 Quality Gates.
+
+---
+
+## 5. Error Handling & Abort Procedures
 
 - **Target Repo Inaccessible:** Abort immediately with status `FAILED`; write no files.
 - **Unrecoverable Tool Failure:** If a file write or read fails due to system permissions, log the failure in `stage-log.md`, mark `overall_status = "FAILED"`, and report the exact path error to the developer.

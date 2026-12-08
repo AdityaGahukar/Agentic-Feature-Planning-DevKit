@@ -138,12 +138,13 @@ Because `core/orchestrator.md` is pure Markdown, you can run the DevKit directly
 
 ## 6. What will it generate?
 
-Every planning run produces six cohesive documents:
+Every planning run produces seven cohesive documents:
 
 | Document | Purpose |
 |---|---|
 | **`feature-spec.md`** | User stories, functional requirements (`FR-xxx`), and testable acceptance criteria (`AC-xxx`). |
-| **`implementation-plan.md`** | Architecture strategy, affected existing files, new files to create, and technical risks. |
+| **`impact-risk.md`** | Persistent blast radius (files to modify/create), compatibility, security analysis, and `RISK-xxx` register. |
+| **`implementation-plan.md`** | Architecture strategy, code reuse opportunities, and summary linking to `impact-risk.md`. |
 | **`task-breakdown.md`** | Phased task cards (`TASK-xxx`) with file paths, instructions, and an editable Mermaid dependency diagram. |
 | **`validation-plan.md`** | Concrete test cases (`TC-xxx`) mapped 1-to-1 to each acceptance criterion using your project's test framework. |
 | **`decisions.md`** | Architecture Decision Records (ADRs) explaining choices made and alternative options rejected. |
@@ -165,6 +166,7 @@ my-project/
     └── plans/
         └── retry-handling-stripe/   <-- Permanent Blueprint folder
             ├── feature-spec.md
+            ├── impact-risk.md
             ├── implementation-plan.md
             ├── task-breakdown.md
             ├── validation-plan.md
@@ -173,6 +175,13 @@ my-project/
 ```
 
 You do not need to create `.devkit/` manually; the DevKit creates it automatically.
+
+### Editing or Updating a Plan Later
+If you want to change decisions, requirements, or risks after reviewing the `.md` files:
+- **Ask the planner to revise it:** `@feature-planner Revise plan retry-handling-stripe: <what to change>` (or `Revise plan <slug>: <change>` in Antigravity)
+- **Or edit the `.md` files manually and sync:** `@feature-planner Sync plan retry-handling-stripe after manual edits` (or `Sync plan <slug> after manual edits` in Antigravity)
+
+The planner cascades your changes through downstream tasks and test cases and re-verifies the Quality Gate automatically.
 
 ---
 

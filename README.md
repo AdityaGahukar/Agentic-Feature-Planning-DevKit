@@ -3,7 +3,7 @@
 > **Autonomous, repository-aware feature planning for AI coding agents.**  
 > Go from a feature idea to a validated, executable implementation **Blueprint** before writing a single line of code.
 
-[![Test Suite](https://img.shields.io/badge/tests-32%2F32%20passing-brightgreen.svg)]()
+[![Test Suite](https://img.shields.io/badge/tests-37%2F37%20passing-brightgreen.svg)]()
 [![Architecture](https://img.shields.io/badge/core-100%25%20portable%20markdown-blue.svg)]()
 [![Safety](https://img.shields.io/badge/safety-zero%20app%20mutation-success.svg)]()
 [![Runtime](https://img.shields.io/badge/runtimes-Antigravity%20%7C%20GitHub%20Copilot-orange.svg)]()
@@ -147,12 +147,28 @@ my-project/
     └── plans/
         └── auth-rate-limiting/
             ├── feature-spec.md         # Requirements, user stories, and acceptance criteria
-            ├── implementation-plan.md  # Grounded file modifications & architectural approach
+            ├── impact-risk.md          # Blast radius, compatibility, security, and risk register
+            ├── implementation-plan.md  # Architectural approach & file summary
             ├── task-breakdown.md       # Phased atomic tasks (TASK-001...) with dependency DAG
             ├── validation-plan.md      # Test specifications (TC-001...) mapped to ACs
             ├── decisions.md            # Architecture decision records (ADRs) & trade-offs
             └── run-summary.md          # Quality Gate validation audit
 ```
+
+#### Clarifying Questions & Assumptions:
+During planning, if the agent spots real ambiguities or design trade-offs (at intake, after reading code, or after `impact-risk.md`), it pauses with quick options and Recommended Defaults. Reply with your choices—or simply type **`use defaults`** to move straight ahead.
+
+#### Editing or Updating a Generated Plan:
+Want to tweak requirements, risks, or decisions after reviewing the `.md` files? Keep all files automatically in sync with one prompt:
+- **Ask the planner to revise it:**
+  ```text
+  @feature-planner Revise plan auth-rate-limiting: Use Redis instead of in-memory storage
+  ```
+- **Or edit the `.md` files yourself and sync the rest:**
+  ```text
+  @feature-planner Sync plan auth-rate-limiting after manual edits
+  ```
+  *(In Antigravity/Cursor/Claude Code, use the same prompt without `@feature-planner`.)* The planner updates all downstream tasks/tests and re-checks the Quality Gate automatically.
 
 #### Executing the Plan:
 Once you review the plan, ask your AI coding assistant to implement it task-by-task:

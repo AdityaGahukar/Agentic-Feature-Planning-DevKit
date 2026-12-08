@@ -135,7 +135,8 @@ my-project/
     └── plans/
         └── login-rate-limiting/
             ├── feature-spec.md         # Requirements (US, FR, and testable ACs)
-            ├── implementation-plan.md  # Architecture approach & touched files
+            ├── impact-risk.md          # Blast radius, compatibility, security & risk register
+            ├── implementation-plan.md  # Architecture approach & file summary
             ├── task-breakdown.md       # Phased TASK cards with dependency DAG
             ├── validation-plan.md      # Test specifications mapped to ACs
             ├── decisions.md            # Architecture decisions & assumptions
@@ -146,9 +147,19 @@ my-project/
 
 ## 6. What should I do with the plans?
 
-Review the generated files in `.devkit/plans/login-rate-limiting/`. 
+Review the generated files in `.devkit/plans/login-rate-limiting/` (including `impact-risk.md` and `decisions.md`).
 
-Once you are satisfied with the acceptance criteria and task breakdown, ask Antigravity, Claude Code, or Cursor to implement the first task:
+### ✏️ Need to change something in the plan?
+If you want to update a requirement, decision, or risk after reviewing the `.md` files, keep all files consistent with one prompt:
+- **Ask the planner to revise it:**
+  - *Copilot:* `@feature-planner Revise plan login-rate-limiting: <what to change>`
+  - *Antigravity / Other:* `Revise plan login-rate-limiting: <what to change>`
+- **Or edit the `.md` files yourself, then sync:**
+  - *Copilot:* `@feature-planner Sync plan login-rate-limiting after manual edits`
+  - *Antigravity / Other:* `Sync plan login-rate-limiting after manual edits`
+
+### 🛠️ Ready to implement?
+Once you are satisfied with the acceptance criteria and task breakdown, ask Copilot, Antigravity, Claude Code, or Cursor to implement the first task:
 
 ```text
 "Review .devkit/plans/login-rate-limiting/task-breakdown.md. 

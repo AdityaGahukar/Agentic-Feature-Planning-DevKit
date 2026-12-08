@@ -34,6 +34,9 @@ The adapter extracts the canonical parameters:
   - `--init-base-map`: Build persistent framework map (supports `--scope <path>` to target the framework folder).
   - `--use-cached-recon`: Reuses `.devkit/base-repo-map.md` and performs a delta-scan on the feature scope.
   - `--update-base-map`: Refreshes `.devkit/base-repo-map.md` when the core framework changes.
+- `clarify_mode`: `--clarify interactive` (default — asks batched Tier 3/4 questions across Stages 1, 3, and 5 with no 5-question cap) or `--clarify minimal` (auto-picks recommended defaults).
+- `review_gates`: `--review-gates` (pauses after Stage 5 `impact-risk.md` so you can review before task generation).
+- `revision`: `Revise plan <slug>: <change>` or `Sync plan <slug> after manual edits` (invokes `core/revision_protocol.md`).
 
 ---
 
@@ -45,19 +48,19 @@ GitHub Copilot is granted `read`, `search`, and `edit` tools. The adapter enforc
 
 ---
 
-## 4. Human Clarification Relay in Copilot Chat
+## 4. Human Clarification Relay in Copilot Chat (Stages 1, 3, 4, 5)
 
-When Stage 1 detects a **Tier 4 Critical Ambiguity**:
-1. The planner pauses before advancing to Stage 2.
+Whenever a **Tier 4 Critical Ambiguity**, **Tier 3 Design Choice**, or **Medium/High-risk assumption** is detected at a stage boundary (Stages 1, 3, 4, or 5):
+1. The planner pauses at the end of that stage and batches **all** genuine unresolved questions (no 5-question cap).
 2. Copilot formats the questions directly in the chat window:
    ```markdown
-   ⚠️ **Planning Clarification Needed**
-   Before proceeding with the architecture and task breakdown, please clarify:
+   ⚠️ **Clarification & Design Choices Needed (Stage <N>)**
+   Before proceeding, please confirm (reply with options like `1A, 2B`, custom notes, or `"use defaults"`):
    
-   1. [Question 1] (Default: safe recommendation)
-   2. [Question 2] (Default: safe recommendation)
+   1. [Question 1] *(Recommended Default: safe option)*
+   2. [Question 2] *(Recommended Default: safe option)*
    ```
-3. Once the developer responds in chat, `@feature-planner` writes the answers to `.devkit/run-state/intake.md` and resumes Stage 2.
+3. Once the developer responds in chat, `@feature-planner` records the answers into the stage checkpoint / `decisions.md` and resumes the next stage.
 
 ---
 
@@ -72,6 +75,7 @@ All planning stages passed the 10-point Quality Gate.
 Your implementation Blueprint has been generated without altering any application code:
 
 - 📄 [Feature Specification](file://<repo-root>/.devkit/plans/<slug>/feature-spec.md)
+- ⚠️ [Impact & Risk Analysis](file://<repo-root>/.devkit/plans/<slug>/impact-risk.md)
 - 🏗️ [Implementation Plan](file://<repo-root>/.devkit/plans/<slug>/implementation-plan.md)
 - 📋 [Task Breakdown & DAG](file://<repo-root>/.devkit/plans/<slug>/task-breakdown.md)
 - 🧪 [Validation Test Matrix](file://<repo-root>/.devkit/plans/<slug>/validation-plan.md)
@@ -79,6 +83,6 @@ Your implementation Blueprint has been generated without altering any applicatio
 - 📊 [Run Summary & Audit](file://<repo-root>/.devkit/plans/<slug>/run-summary.md)
 
 ### Next Steps:
-To start coding Phase 1, tell Copilot:
-> *"Implement Phase 1, TASK-001 from .devkit/plans/<slug>/task-breakdown.md"*
+- To adjust the plan: `@feature-planner Revise plan <slug>: <what to change>` (or edit `.md` files and run `@feature-planner Sync plan <slug> after manual edits`)
+- To start coding Phase 1: `"Implement Phase 1, TASK-001 from .devkit/plans/<slug>/task-breakdown.md"`
 ```

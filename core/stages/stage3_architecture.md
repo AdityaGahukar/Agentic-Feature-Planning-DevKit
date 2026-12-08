@@ -66,16 +66,20 @@ Observed Repository Code > Framework Configs > Manifest Dependencies > External 
 
 ---
 
-### Step 3.4: Checkpoint Generation
-1. **Write `architecture.md`:**
+### Step 3.4: Checkpoint Generation & Post-Recon Clarifications
+1. **Check for Code-Grounded Assumptions & Design Choices:**
+   - After inspecting the codebase, check if multiple conflicting patterns exist (e.g., two auth patterns, two API styles) or if a Tier 3 Design Choice / Tier 4 Ambiguity surfaced that was not visible during Stage 1.
+   - In `interactive` clarify mode (`core/rubrics/evidence_rubric.md`), batch those questions with Recommended Defaults and **PAUSE** for developer confirmation before Stage 4 writes `feature-spec.md`.
+   - Record confirmed decisions so Stage 4 and Stage 8 (`decisions.md`) capture them accurately.
+2. **Write `architecture.md`:**
    - Adhere to `core/schemas/architecture_schema.md`.
    - Record inferred architecture (`[INFERRED]`), module boundaries, data layer, shared abstractions, and cross-cutting concerns.
    - Save to `<repo_root>/.devkit/run-state/architecture.md`.
-2. **Write `conventions.md`:**
+3. **Write `conventions.md`:**
    - Adhere to `core/schemas/conventions_schema.md`.
    - Record extracted conventions across the 7 dimensions, code evidence citations, and documented deviations.
    - Save to `<repo_root>/.devkit/run-state/conventions.md`.
-3. Update `stage-log.md` marking Stage 3 as `COMPLETED`.
+4. Update `stage-log.md` marking Stage 3 as `COMPLETED`.
 
 ---
 

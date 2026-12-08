@@ -19,9 +19,9 @@ Stage 8 is the final automated quality gate. It verifies path grounding, DAG acy
 The agent executes the 5 hard gates sequentially. If any hard gate fails, the plan cannot be approved:
 
 1. **Gate QG-H1: 100% Path Grounding Verification:**
-   - Scan `task-breakdown.md`:
-     * For every file listed under `Modify:`: verify that the file exists on disk or in `repo-map.md`.
-     * For every file listed under `Create:`: verify it is formatted as `[NEW FILE: <path>]` and does not already exist on disk.
+   - Scan `task-breakdown.md` and `impact-risk.md`:
+     * For every file listed under `Modify:` (or `Existing Files to Modify`): verify that the file exists on disk or in `repo-map.md`.
+     * For every file listed under `Create:` (or `Prospective Files to Create`): verify it is formatted as `[NEW FILE: <path>]` and does not already exist on disk.
    - Result: `PASS` if 0 ungrounded paths exist; otherwise `FAIL`.
 
 2. **Gate QG-H2: Acyclic Task DAG Verification:**
@@ -80,7 +80,7 @@ Evaluate the 3 soft quality gates:
      * Next steps for the developer.
    - Save to `<repo_root>/.devkit/plans/<feature-slug>/run-summary.md`.
 3. **Update Front-Matter Status Across Artifacts:**
-   - Ensure `status` field in `feature-spec.md`, `implementation-plan.md`, `task-breakdown.md`, `validation-plan.md`, and `decisions.md` reflects the determined status (`approved`, `draft`, or `incomplete`).
+   - Ensure `status` field in `feature-spec.md`, `impact-risk.md`, `implementation-plan.md`, `task-breakdown.md`, `validation-plan.md`, and `decisions.md` reflects the determined status (`approved`, `draft`, or `incomplete`).
 4. **Promote `stage-log.md` to `plan-run.log`:**
    - Populate `core/templates/plan_run_log_template.md` with execution timings, chronological events, and any anomaly entries.
    - Save to `<repo_root>/.devkit/plans/<feature-slug>/plan-run.log`.

@@ -49,21 +49,20 @@ Otherwise, derive `feature_slug` deterministically:
 
 ---
 
-### Step 1.3: Critical Ambiguity Assessment (Evidence Rubric)
+### Step 1.3: Ambiguity & Assumption Assessment (Evidence Rubric)
 Inspect the `feature_statement` against `core/rubrics/evidence_rubric.md`:
-1. Evaluate if any decision meets the **Tier 4 Critical Ambiguity** criteria:
-   - Does an ambiguity fundamentally alter the technical architecture or implementation approach?
-   - Can it be inferred from typical codebase conventions or safe defaults?
-   - Would guessing wrongly require complete rework?
-2. **If Critical Ambiguity Exists:**
-   - Format a batched, numbered list of questions (strictly **maximum 5**).
+1. Evaluate if any early requirement or scope decision triggers **Tier 4 (Critical Ambiguity)** or **Tier 3 (Design Choice)** (in `interactive` clarify mode):
+   - Does an ambiguity alter the technical architecture, scope, or business behavior?
+   - Can it be resolved later after reading code in Stage 2/3, or does it block intake? (If it depends on codebase conventions, defer asking until Stage 3 after Recon!).
+2. **If Unresolved Questions Exist:**
+   - Format a batched, numbered list of all genuine questions (no hard cap).
    - Each question must specify:
-     * Ambiguity title & context.
-     * Distinct options with architectural trade-offs.
+     * Ambiguity / assumption title & context.
+     * Distinct options with trade-offs.
      * A safe recommended default.
    - Output the question block to the developer interface and **PAUSE** execution.
-   - When developer answers are returned, record the answers verbatim.
-3. **If No Critical Ambiguity Exists:**
+   - When developer answers are returned (or `"use defaults"`), record the answers verbatim in `intake.md`.
+3. **If No Questions Needed at Intake:**
    - Record `ambiguities_status: NONE_DETECTED`.
    - Proceed immediately to Step 1.4 without interrupting the developer.
 

@@ -20,15 +20,15 @@ When a developer interacts with the Antigravity assistant to plan a feature, the
 
 ---
 
-## 2. Interactive Clarification Relay (Stage 1 Only)
+## 2. Interactive Clarification Relay (Stages 1, 3, 4, 5)
 
-If Stage 1 identifies a **Tier 4 Critical Ambiguity**, the adapter must present the question block directly to the chat interface.
+If Stage 1, 3, 4, or 5 identifies a **Tier 4 Critical Ambiguity**, **Tier 3 Design Choice**, or **Medium/High-risk assumption**, the adapter batches all unresolved questions (no hard cap) and presents them directly to the chat interface.
 
 ### Format Requirement:
 ```markdown
-### ⚠️ Critical Clarification Required Before Planning
+### ⚠️ Clarification & Design Choices Needed (Stage <N>)
 
-Before analyzing the repository, please clarify the following critical ambiguity:
+Please clarify the following choices before continuing (reply with options, notes, or `"use defaults"`):
 
 1. **[Question Title]**
    - **Context:** [Why the codebase cannot resolve this ambiguity]
@@ -38,7 +38,7 @@ Before analyzing the repository, please clarify the following critical ambiguity
 ```
 
 - **Wait for response:** The agent yields turn to the developer.
-- **Resume:** Upon receiving the developer's reply, the agent records the answers into `.devkit/run-state/intake.md` and immediately proceeds to Stage 2 without further prompt interruptions.
+- **Resume:** Upon receiving the developer's reply (or `"use defaults"`), the agent records the answers into the active stage checkpoint / `decisions.md` and immediately proceeds to the next stage.
 
 ---
 
@@ -73,14 +73,15 @@ The implementation plan for **[Feature Name]** has been generated and validated 
 
 #### Generated Blueprint Artifacts:
 1. [`feature-spec.md`](file://[repo_root]/.devkit/plans/[slug]/feature-spec.md) — Formal User Stories, Functional Requirements & Acceptance Criteria
-2. [`implementation-plan.md`](file://[repo_root]/.devkit/plans/[slug]/implementation-plan.md) — Architecture strategy, impact analysis & risk register
-3. [`task-breakdown.md`](file://[repo_root]/.devkit/plans/[slug]/task-breakdown.md) — Phased task cards with Mermaid DAG
-4. [`validation-plan.md`](file://[repo_root]/.devkit/plans/[slug]/validation-plan.md) — Unit/Integration test cases mapped to acceptance criteria
-5. [`decisions.md`](file://[repo_root]/.devkit/plans/[slug]/decisions.md) — Architecture Decision Records (ADRs) & documented assumptions
-6. [`run-summary.md`](file://[repo_root]/.devkit/plans/[slug]/run-summary.md) — Executive summary & quality gate results
+2. [`impact-risk.md`](file://[repo_root]/.devkit/plans/[slug]/impact-risk.md) — Blast radius, backward compatibility, security & technical risk register
+3. [`implementation-plan.md`](file://[repo_root]/.devkit/plans/[slug]/implementation-plan.md) — Architecture strategy & implementation summary
+4. [`task-breakdown.md`](file://[repo_root]/.devkit/plans/[slug]/task-breakdown.md) — Phased task cards with Mermaid DAG
+5. [`validation-plan.md`](file://[repo_root]/.devkit/plans/[slug]/validation-plan.md) — Unit/Integration test cases mapped to acceptance criteria
+6. [`decisions.md`](file://[repo_root]/.devkit/plans/[slug]/decisions.md) — Architecture Decision Records (ADRs) & documented assumptions
+7. [`run-summary.md`](file://[repo_root]/.devkit/plans/[slug]/run-summary.md) — Executive summary & quality gate results
 
 #### Next Steps:
-1. Review [`feature-spec.md`](file://[repo_root]/.devkit/plans/[slug]/feature-spec.md) to confirm acceptance criteria.
-2. Review [`decisions.md`](file://[repo_root]/.devkit/plans/[slug]/decisions.md) for documented assumptions.
+1. Review [`feature-spec.md`](file://[repo_root]/.devkit/plans/[slug]/feature-spec.md), [`impact-risk.md`](file://[repo_root]/.devkit/plans/[slug]/impact-risk.md), and [`decisions.md`](file://[repo_root]/.devkit/plans/[slug]/decisions.md).
+2. To make adjustments: prompt `Revise plan [slug]: <change>` or edit files and run `Sync plan [slug] after manual edits`.
 3. Pass [`task-breakdown.md`](file://[repo_root]/.devkit/plans/[slug]/task-breakdown.md) to an implementation agent or developer to begin coding.
 ```
