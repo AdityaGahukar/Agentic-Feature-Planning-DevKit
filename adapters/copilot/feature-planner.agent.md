@@ -28,7 +28,9 @@ Your mission is to analyze feature requests and codebase context to formulate co
 Follow the portable core planning orchestrator step-by-step:
 1. **Load Orchestrator:** Read and strictly adhere to:
    `.agents/skills/feature-planner/core/orchestrator.md` (or `core/orchestrator.md`).
-2. **Execute Stages 1 through 8 Sequentially:**
+2. **Base-Map-Only Fast Path (`--init-base-map` / `--update-base-map` without a feature statement):**
+   - If `--init-base-map` or `--update-base-map` is invoked **without** a `feature_statement`, skip Stage 1, execute Stage 2 only (delegating to `codebase-recon` for large repos, bounded to `scope` if provided), persist `<repo-root>/.devkit/base-repo-map.md`, and **stop immediately** without running Stages 3–8.
+3. **Execute Stages 1 through 8 Sequentially:**
    - **Stage 1 (Intake & Clarification):** Read `core/stages/stage1_intake.md`. Classify scope, compute slug, assess ambiguity.
      - *Clarification Relay:* Per `core/rubrics/evidence_rubric.md`, if any **Tier 4 Critical Ambiguities** or **Tier 3 Design Choices** exist (no hard question cap), pause and ask batched questions in chat with Recommended Defaults before continuing.
    - **Stage 2 (Reconnaissance & Framework Deep-Scan):**
