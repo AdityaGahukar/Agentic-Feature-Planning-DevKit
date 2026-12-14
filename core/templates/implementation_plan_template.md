@@ -29,9 +29,14 @@ schema_version: "1"
 - **Affected Dependencies:** `{{affected_dependencies}}`
 
 ### 2.4 Conventions Applied
-- **File Naming:** `{{naming_style}}`
-- **Directory Patterns:** `{{directory_pattern}}`
-- **Error Handling:** `{{error_handling_idiom}}`
+- **File Naming:** `{{naming_style}}` (evidence: `{{naming_sample_file}}`)
+- **Directory & Placement Patterns:** {{directory_pattern}}
+- **Import & Path Resolution:** {{import_resolution_style}} (barrel files: {{barrel_file_usage}})
+- **Error Handling:** {{error_handling_idiom}}
+- **Logging & Observability:** {{logging_pattern}}
+- **Testing Idioms:** {{testing_pattern}}
+- **API Response & Serialization Envelopes:** {{api_envelope_pattern}}
+- **Observed Deviations (`[ASSUMPTION: evidence-supported]`):** {{convention_deviations_or_none}}
 
 ## 3. Implementation Strategy
 ### 3.1 Approach Narrative
