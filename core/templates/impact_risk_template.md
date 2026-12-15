@@ -31,7 +31,7 @@ schema_version: "1"
 > Traces indirect downstream consumers affected by changes to business logic, data semantics, state rules, or shared contracts—even when schemas or signatures stay syntactically unchanged.
 
 ### 2.1 Downstream Consumer & Lineage Matrix
-| Upstream Entity / Source | Logical or Semantic Change | Downstream Consumers (Files / Models / Services) | Backfill / Cache / Migration Required? | Required Downstream Action |
+| Modified / Introduced Entity | Logical or Semantic Change | Downstream Consumers (Files / Models / Services) | Backfill / Cache / Migration Required? | Required Downstream Action |
 |---|---|---|---|---|
 | `{{upstream_entity}}` | {{logical_change_summary}} | {{downstream_consumers_list}} | Yes / No (`{{backfill_note}}`) | {{required_action}} |
 
