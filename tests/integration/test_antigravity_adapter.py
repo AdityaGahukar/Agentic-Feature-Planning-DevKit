@@ -14,6 +14,7 @@ class TestAntigravityAdapter(unittest.TestCase):
         )
         self.skill_path = os.path.join(self.root_dir, "adapters", "antigravity", "SKILL.md")
         self.handler_path = os.path.join(self.root_dir, "adapters", "antigravity", "handler.md")
+        self.recon_path = os.path.join(self.root_dir, "adapters", "antigravity", "codebase-recon.md")
 
     def test_skill_manifest_validity(self):
         self.assertTrue(os.path.exists(self.skill_path), "SKILL.md must exist")
@@ -26,9 +27,22 @@ class TestAntigravityAdapter(unittest.TestCase):
         self.assertIn("- read_file", content)
         self.assertIn("- write_file", content)
         self.assertIn("- run_command", content)
+        self.assertIn("- define_subagent", content)
         self.assertIn("- invoke_subagent", content)
+        self.assertIn("codebase-recon.md", content)
         self.assertIn("scope", content)
         self.assertIn("base_map", content)
+
+    def test_codebase_recon_subagent_prompt(self):
+        self.assertTrue(os.path.exists(self.recon_path), "codebase-recon.md must exist")
+        with open(self.recon_path, "r") as f:
+            content = f.read()
+
+        self.assertIn("core/stages/stage2_recon.md", content)
+        self.assertIn("repo-map.md", content)
+        self.assertIn("repo-type.md", content)
+        self.assertIn("base-repo-map.md", content)
+        self.assertIn("50 relevant files", content)
 
     def test_handler_presentation_format(self):
         self.assertTrue(os.path.exists(self.handler_path), "handler.md must exist")

@@ -10,7 +10,7 @@
 
 ## 1. Stage Objective
 
-Stage 1 validates input parameters, establishes the planning envelope, classifies feature intent, computes the canonical feature slug with collision detection, and evaluates whether any blocking **Critical Ambiguities** exist before costly repository analysis begins.
+Stage 1 validates input parameters, establishes the planning envelope, classifies feature intent, computes the canonical feature slug with collision detection, and evaluates whether any blocking  **Critical Ambiguities** exist before costly repository analysis begins.
 
 ---
 
@@ -28,6 +28,7 @@ Stage 1 validates input parameters, establishes the planning envelope, classifie
    - `refactor`: Structural reorganization without external behavioral change.
    - `migration`: Upgrading dependencies, schema evolution, or porting technologies.
    - `performance`: Optimizing latency, throughput, or memory footprint.
+   - `unclear`: The `feature_statement` is a bare entity/table/component name or substring without a clear action or intent (even if 3+ words, e.g. `"test execution ask"` or `"RTM survey"`). Do **not** silently guess `new-feature` or treat the prompt as a literal new asset name—flag it in Step 1.3 to clarify intent.
 
 ---
 
@@ -52,6 +53,7 @@ Otherwise, derive `feature_slug` deterministically:
 ### Step 1.3: Ambiguity & Assumption Assessment (Evidence Rubric)
 Inspect the `feature_statement` against `core/rubrics/evidence_rubric.md`:
 1. Evaluate if any early requirement or scope decision triggers **Tier 4 (Critical Ambiguity)** or **Tier 3 (Design Choice)** (in `interactive` clarify mode):
+   - If `feature_category` is `unclear` (the prompt lacks a clear action/intent and looks like a bare entity, table, or substring), **always** treat it as a **Tier 4 (Critical Ambiguity)** and ask what the user wants to do (e.g., build a new feature/pipeline, modify an existing entity, fix a bug, or refactor) before proceeding.
    - Does an ambiguity alter the technical architecture, scope, or business behavior?
    - Can it be resolved later after reading code in Stage 2/3, or does it block intake? (If it depends on codebase conventions, defer asking until Stage 3 after Recon!).
 2. **If Unresolved Questions Exist:**
