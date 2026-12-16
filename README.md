@@ -49,7 +49,7 @@ Agentic-Feature-Planning-DevKit/
     └── generic_contract.md<-- Standard interface for future harness native plugins
 ```
 
-- **Google Antigravity:** Fully supported with native skill discovery via `.agents/skills/feature-planner/SKILL.md`. Simply talk to your agent in natural language.
+- **Google Antigravity:** Fully supported with native skill discovery via `.agents/skills/feature-planner/SKILL.md`. Simply talk to your agent in natural language. See the [Google Antigravity Quickstart](docs/ANTIGRAVITY_QUICKSTART.md).
 - **GitHub Copilot:** Fully supported with native custom agent `@feature-planner` and Stage 2 `codebase-recon` subagent for large repos. See the [GitHub Copilot Quickstart](docs/COPILOT_QUICKSTART.md).
 - **Claude Code, Cursor, Windsurf:** Fully compatible! Point your assistant to `core/orchestrator.md` to run the identical planning workflow.
 

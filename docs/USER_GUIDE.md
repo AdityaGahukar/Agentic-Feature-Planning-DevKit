@@ -29,7 +29,7 @@ agentic-feature-planning-devkit/
     └── generic_contract.md<-- Standard interface for future Claude/Cursor native plugins
 ```
 
-- **Google Antigravity:** Fully supported with native skill auto-discovery (`SKILL.md`). You can simply talk to the agent in chat and it activates automatically.
+- **Google Antigravity:** Fully supported with native skill auto-discovery (`SKILL.md`). You can simply talk to the agent in chat and it activates automatically. See the [Google Antigravity Quickstart](ANTIGRAVITY_QUICKSTART.md).
 - **GitHub Copilot:** Fully supported with native custom agents (`.github/agents/feature-planner.agent.md` and `codebase-recon.agent.md`). See the [GitHub Copilot Quickstart](COPILOT_QUICKSTART.md).
 - **Other Runtimes (Claude Code, Cursor, Cline):** Fully compatible! Because `core/orchestrator.md` is pure Markdown, any tool can execute it via instruction injection.
 
