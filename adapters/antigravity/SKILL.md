@@ -6,6 +6,7 @@ tools:
   - read_file
   - write_file
   - run_command
+  - define_subagent
   - invoke_subagent
 ---
 
@@ -27,7 +28,7 @@ When triggered by developer chat or command, extract the following canonical par
 - `scope`: Optional targeted directory or subsystem constraint for large repos / monorepos (or `null`).
 - `depth`: Planning depth (`auto` default, or `shallow` / `deep` if specified).
 - `feature_id_override`: Custom slug override if specified (or `null`).
-- `base_map`: `--use-cached-recon` (reuse `.devkit/base-repo-map.md`) or `--init-base-map` (generate persistent baseline).
+- `base_map`: `--use-cached-recon` (reuse `.devkit/base-repo-map.md`), `--init-base-map` (generate persistent baseline), or `--update-base-map` (refresh persistent baseline).
 - `clarify_mode`: `interactive` (default) or `--clarify minimal`.
 - `review_gates`: Optional `--review-gates` (pauses after Stage 5 `impact-risk.md`).
 
@@ -38,12 +39,18 @@ When triggered by developer chat or command, extract the following canonical par
 The executing agent must strictly follow the portable core orchestrator:
 
 1. **Load Master Orchestrator:** Read and follow [`core/orchestrator.md`](../../core/orchestrator.md).
-2. **Execute Stages 1 through 8 Sequentially:**
+2. **Base-Map-Only Fast Path (`--init-base-map` / `--update-base-map` without a feature statement):**
+   - If `--init-base-map` or `--update-base-map` is invoked **without** a `feature_statement`, skip Stage 1, execute Stage 2 only (using `codebase-recon` for large repos, bounded to `scope` if provided), write `<repo_root>/.devkit/base-repo-map.md`, and **stop immediately** without running Stages 3–8.
+3. **Execute Stages 1 through 8 Sequentially:**
    - Advance through stage boundaries autonomously unless a clarification or review gate is triggered.
    - Strictly sandbox all file write operations to `<repo_root>/.devkit/`.
    - **Never create, modify, or delete application source code or existing tests during planning.**
-   - **Large Repo Subagent Delegation (Stage 2):** For large repositories (> 50 files or monorepos), the executing agent should delegate Stage 2 reconnaissance to the built-in `research` subagent (or define a `codebase-recon` subagent with `define_subagent`). This offloads deep file and framework scanning and writes `.devkit/run-state/repo-map.md`, keeping the master agent's context clean.
-   - **Framework Deep-Scan & Base Map:** If `--init-base-map` is requested, run full framework pattern scanning (Passes 1–5) and persist to `<repo_root>/.devkit/base-repo-map.md`. If `--use-cached-recon` is requested, reuse `.devkit/base-repo-map.md`.
+   - **Large Repo Subagent Delegation (Stage 2):** For large repositories (> 50 files or monorepos), delegate Stage 2 reconnaissance to a write-enabled `codebase-recon` subagent so deep file scanning does not pollute the master agent's context:
+     1. Read [`codebase-recon.md`](./codebase-recon.md) (located alongside this `SKILL.md`).
+     2. Register the subagent using `define_subagent` with `Name: "codebase-recon"`, `EnableWriteTools: true`, and the contents of `codebase-recon.md` as `SystemPrompt`.
+     3. Invoke it via `invoke_subagent` (`TypeName: "codebase-recon"`) passing `repo_root`, `scope`, and `base_map` mode.
+     4. Verify that `.devkit/run-state/repo-map.md` and `.devkit/run-state/repo-type.md` were written.
+   - **Framework Deep-Scan & Base Map:** If `--init-base-map` or `--update-base-map` is requested, run framework pattern scanning (Passes 1–5) and persist to `<repo_root>/.devkit/base-repo-map.md` (stopping after Stage 2 if no `feature_statement` was given). If `--use-cached-recon` is requested, reuse `.devkit/base-repo-map.md`.
    - **Persistent Impact & Risk (`impact-risk.md`):** Stage 5 persists `<repo_root>/.devkit/plans/<feature-slug>/impact-risk.md` before Stage 6 decomposes tasks.
 3. **Interactive Clarification Relay (Stages 1, 3, 4, 5):**
    - Per [`core/rubrics/evidence_rubric.md`](../../core/rubrics/evidence_rubric.md), whenever Tier 4 Critical Ambiguities, Tier 3 Design Choices, or Medium/High-risk assumptions arise at a stage boundary (Stages 1, 3, 4, or 5), batch **all** unresolved questions (no 5-question cap) with Recommended Defaults, present them in chat, and wait for user response.

@@ -12,7 +12,7 @@ When a developer interacts with the Antigravity assistant to plan a feature, the
 
 | Chat Extraction Source | Canonical Parameter | Fallback / Default |
 |---|---|---|
-| User prompt text describing the feature or task | `feature_statement` | Required. Prompt user if missing. |
+| User prompt text describing the feature or task | `feature_statement` | Required unless `--init-base-map` or `--update-base-map` is run standalone. Prompt user if missing. |
 | Active workspace path (or explicit `--repo <path>`) | `repo_root` | Current working directory |
 | Explicit tech stack mention (e.g. "using Prisma + Next.js") | `stack_hint` | `null` |
 | Complexity or depth flags (`--depth shallow / deep`) | `depth` | `"auto"` |
@@ -52,7 +52,7 @@ The Antigravity agent executes the core instructions using its native tools:
 | `WRITE_FILE(path, content)` | `write_file` tool | **MUST assert path starts with `.devkit/`** |
 | `LIST_DIR(path)` | `run_command` (`ls` or `find`) | Read-only exploration |
 | `CHECK_GIT_STATUS()` | `run_command` (`git status --porcelain`) | Read-only verification |
-| `DELEGATE_RECON(subagent)` | `invoke_subagent` (`research` or `codebase-recon`) | Isolated Stage 2 file scan for large repos |
+| `DELEGATE_RECON(subagent)` | `define_subagent` (`codebase-recon` from `codebase-recon.md`, `EnableWriteTools: true`) + `invoke_subagent` | Isolated Stage 2 file scan for large repos; writes `.devkit/run-state/repo-map.md` & `repo-type.md` |
 
 ---
 

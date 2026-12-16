@@ -25,12 +25,12 @@ The Master Core Planning Orchestrator governs the autonomous execution of the 8-
 Algorithm 1: Autonomous Single-Agent Planning Pipeline
 Inputs:
   - repo_root: Absolute or relative path to the target repository
-  - feature_statement: Verbatim feature or problem request
+  - feature_statement: Verbatim feature or problem request (optional when base_map_mode is "init" or "update")
   - stack_hint: Optional advisory tech stack hint (default: null)
   - scope: Optional subsystem or directory constraint for large repos/monorepos (default: null)
   - depth: Planning depth ("auto" | "shallow" | "deep", default: "auto")
   - feature_id_override: Optional slug override (default: null)
-  - base_map_mode: Optional ("use-cached" | "init" | "standard", default: "standard")
+  - base_map_mode: Optional ("use-cached" | "init" | "update" | "standard", default: "standard")
   - clarify_mode: Optional ("interactive" | "minimal", default: "interactive" in chat harnesses, "minimal" in headless)
   - review_gates: Optional boolean (pause after Stage 5 impact-risk.md if true, default: false)
   - revision_mode: Optional ("revise" | "sync" | null, default: null — invokes core/revision_protocol.md)
@@ -71,6 +71,14 @@ Outputs:
 
 ---
 
+#### Base-Map-Only Fast Path (`--init-base-map` / `--update-base-map` Standalone)
+If `base_map_mode` is `"init"` or `"update"` **and** `feature_statement` is empty or omitted:
+1. **Skip Stage 1 (`intake`)** — do not prompt for a feature statement.
+2. **Execute Stage 2 Only:** Follow `core/stages/stage2_recon.md` (delegating to `codebase-recon` for large repos, bounded to `scope` if provided) and persist `<repo_root>/.devkit/base-repo-map.md`.
+3. **Stop Immediately:** Do **not** execute Stages 3–8. Return a concise confirmation that `<repo_root>/.devkit/base-repo-map.md` is ready for future `--use-cached-recon` runs.
+
+---
+
 #### Step 1: Execute Stage 1 (Intake & Clarification)
 - Read and follow instructions in `core/stages/stage1_intake.md`.
 - Mark Stage 1 as `IN_PROGRESS` in `stage-log.md`.
@@ -95,7 +103,8 @@ Outputs:
     - Read and follow instructions in `core/stages/stage2_recon.md`.
     - *(For Large Repositories)*: May delegate to a specialized recon subagent (e.g. `codebase-recon` or `research`) to protect context memory.
     - Execute Passes 1–5: Directory scan, package manifests, framework base classes/abstractions, and archetype classification.
-    - If `base_map_mode == "init"`: write `<repo_root>/.devkit/base-repo-map.md` (persistent baseline).
+    - If `base_map_mode == "init"` or `base_map_mode == "update"`: write `<repo_root>/.devkit/base-repo-map.md` (persistent baseline).
+    - If `feature_statement` was omitted (standalone base-map run), **stop here** and return confirmation.
 - Write `.devkit/run-state/repo-map.md` and `.devkit/run-state/repo-type.md`.
 - Mark Stage 2 as `COMPLETED` in `stage-log.md`.
 
