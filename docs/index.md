@@ -10,6 +10,8 @@ Welcome to the **Agentic Feature Planning DevKit** documentation and onboarding 
 ## 🚀 Getting Started
 
 - **[5-Minute Quickstart (`docs/QUICKSTART.md`)](./QUICKSTART.md):** Get up and running planning your first feature in under 5 minutes.
+- **[Google Antigravity Quickstart (`docs/ANTIGRAVITY_QUICKSTART.md`)](./ANTIGRAVITY_QUICKSTART.md):** Setup, native skill invocation, subagent reconnaissance, and blueprint workflows for Google Antigravity.
+- **[GitHub Copilot Quickstart (`docs/COPILOT_QUICKSTART.md`)](./COPILOT_QUICKSTART.md):** Setup, `@feature-planner` invocation, and subagent workflows for GitHub Copilot.
 - **[Complete User Guide (`docs/USER_GUIDE.md`)](./USER_GUIDE.md):** Full operational guide covering GitHub publishing, Antigravity invocation, alternative harnesses (Cursor, Claude Code), session recovery, and implementation workflows.
 - **[Interactive HTML Overview Presentation (`docs/devkit_overview.html`)](./devkit_overview.html):** Polished, responsive technical presentation with live Mermaid diagrams for onboarding engineers and stakeholders.
 
